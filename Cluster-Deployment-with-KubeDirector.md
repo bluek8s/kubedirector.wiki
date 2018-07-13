@@ -37,7 +37,7 @@ metadata:
   name: spark_example
   namespace: default
   resourceVersion: "2764"
-  selfLink: /apis/director.bluedata.com/v1alpha1/namespaces/default/kubedirectorclusters/spark_example
+  selfLink: /apis/kubedirector.bluedata.com/v1alpha1/namespaces/default/kubedirectorclusters/spark_example
   uid: 864ff928-861d-11e8-bc92-0025901ad978
 spec:
   catalog_id: mycompany/spark2
