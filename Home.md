@@ -14,8 +14,8 @@ Unlike some other custom controller implementations, KubeDirector does not tie a
 
 KubeDirector concepts can be approached from three different perspectives:
 
-* [[Catalog Entry Authoring for KubeDirector|catalog_entry_authoring]]
-* [[Cluster Deployment with KubeDirector|cluster_deployment]]
-* [[KubeDirector Architecture Overview|architecture_overview]]
+* [[Catalog Entry Authoring for KubeDirector|Catalog-Entry-Authoring-for-KubeDirector]]
+* [[Cluster Deployment with KubeDirector|Cluster-Deployment-with-KubeDirector]]
+* [[KubeDirector Architecture Overview|KubeDirector-Architecture-Overview]]
 
 A first-time reader should approach those topics in the above order.
