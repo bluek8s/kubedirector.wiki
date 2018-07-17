@@ -8,7 +8,7 @@ Each role will be associated with some container image and a set of services, wi
 
 A sample metadata document for a Spark cluster is provided below. Keep in mind that this document is *not* interpreted by any k8s service, but is instead used by KubeDirector.
 
-The example below describes an arrangement that has one master role member, a variable number of worker role members, and a variable number of "gateway" role members. (A gateway in this example would be a designated cluster entrypoint and working sandbox used to limit direct access to the Spark installation.)
+The example below describes an arrangement that has one **master** role member, a variable number of **worker** role members, and a variable number of "**gateway**" role members. (A gateway in this example would be a designated cluster entrypoint and working sandbox used to limit direct access to the Spark installation.)
 
 For simple illustration purposes this example also defines one user choice that controls whether sshd is run on the members of non-gateway roles. Note that it might instead be desirable to tie that configuration decision more directly to the presence/absence of gateways, which is a behavior that would also be expressible in the metadata.
 
