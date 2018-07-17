@@ -30,12 +30,12 @@ Typically a given CR will be implemented by the following standard K8s resources
 
 The figures below show an example sequence of creating an application cluster through KubeDirector. A sequence for updating an existing cluster would be similar.
 
-This description concentrates on actions outside the standard k8s services; for example once a resource spec is presented to the k8s API we're not concerned with exactly how that resource is then persisted into the K8s KV store.
+This description concentrates on actions outside the standard K8s services; for example once a resource spec is presented to the K8s API we're not concerned with exactly how that resource is then persisted into the K8s KV store.
 
 [[images/cluster_create_a.png]]
 
 1. End user submits a CR spec to the K8s API.
-2. k8s admission control consults the validator module in KubeDirector.
+2. K8s admission control consults the validator module in KubeDirector.
 3. The validator consults the app catalog. If request is valid for that app (e.g. appropriate choices, number of replicas, minimum memory for role, etc.) then request is OK'ed.
 4. The CR appears in the K8s KV store.
 5. The informer notices the CR and notifies the reconciler module in KubeDirector.
