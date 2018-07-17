@@ -1,4 +1,4 @@
-The end user creates a cluster by providing a custom resource (CR) specification to k8s, for example by using "kubectl create". The CR spec identifies the relevant KubeDirector catalog entry, configures the roles, and provides selection values for available choices.
+The end user creates a cluster by providing a custom resource (CR) specification to K8s, for example by using "kubectl create". The CR spec identifies the relevant KubeDirector catalog entry, configures the roles, and provides selection values for available choices.
 
 A CR spec for an instance of the example Spark application is shown below. This example specifies 3 worker role members; it also chooses to omit the gateway role and to run sshd on the controller/worker role members. A user can later reconfigure the cluster by changing the CR and re-applying it. KubeDirector will validate CRs to ensure that they are legal according to the catalog entry's metadata.
 
