@@ -14,7 +14,7 @@ The validator module is a webserver registered with K8s to provide admission con
 
 ### Informer
 
-The informer module watches the k8s API for creation, modification, or deletion of the relevant custom resource; it will notify the reconciler module if any such event occurs. It also will periodically invoke the reconciler even in the absence of such an event, to handle cases where the reconciler needs to take action after a long-running process completes, or to fix unexpected changes to the cluster.
+The informer module watches the K8s API for creation, modification, or deletion of the relevant custom resource; it will notify the reconciler module if any such event occurs. It also will periodically invoke the reconciler even in the absence of such an event, to handle cases where the reconciler needs to take action after a long-running process completes, or to fix unexpected changes to the cluster.
 
 ### Reconciler, Observer, and Executor
 
