@@ -26,7 +26,7 @@ spec:
         cpu: "4"
 ```
 
-After the CR has been created, a user can read it (for example by using "kubectl get") to find information about the various resources that make up the application cluster and any changes that the cluster is undergoing. An example of the CR soon after creation is shown below. Once the cluster finishes its initial setup and is ready for use, the current_change_gen would match the target_change_gen, and all pods would be in ready state.
+After the CR has been created, a user can read it (for example by using "kubectl get") to find information about the various resources that make up the application cluster and any changes that the cluster is undergoing. An example of the CR soon after creation is shown below. Once the cluster finishes its initial setup and is ready for use, the status.current_generation would match the metadata.generation, and all pods would be in ready state.
 
 ```yaml
 apiVersion: kubedirector.bluedata.com/v1alpha1
@@ -57,8 +57,7 @@ spec:
         memory: "8Gi"
         cpu: "4"
 status:
-  current_change_gen: 0
-  target_change_gen: 1
+  current_generation: 0
   cluster_service: svc-spark_example-s89ug
   roles:
   - name: controller
