@@ -34,9 +34,9 @@ This description concentrates on actions outside the standard K8s services; for 
 
 [[images/cluster_create_a.png]]
 
-1. End user submits a CR spec to the K8s API.
+1. An end user submits a CR spec to the K8s API.
 2. K8s admission control consults the validator module in KubeDirector.
-3. The validator consults the app catalog. If request is valid for that app (e.g. appropriate choices, number of replicas, minimum memory for role, etc.) then request is OK'ed.
+3. The validator consults the app catalog. If the request is valid for that app (e.g. appropriate choices, number of replicas, minimum memory for role, etc.) then the request is OK'ed.
 4. The CR appears in the K8s KV store.
 5. The informer notices the CR and notifies the reconciler module in KubeDirector.
 6. The reconciler consults the app catalog for appropriate images, services, persistent storage volumes, etc. Through the executor, it asks the K8s API to create stateful sets, services, etc. and to update the CR object's status properties.
@@ -46,8 +46,8 @@ This description concentrates on actions outside the standard K8s services; for 
 [[images/cluster_create_b.png]]
 
 9. The informer periodically hands the reconciler the current CR (polling).
-10. The reconciler uses the observer to check on current state of all related objects in the K8s store. Once all desired pods have become running pods, the reconciler proceeds to next steps.
+10. The reconciler uses the observer to check on the current state of all related objects in the K8s store. Once all desired pods have become running pods, the reconciler proceeds to next steps.
 11. The reconciler uses the executor to inject configuration data into the pods, and an invocation that will fetch and run the application setup package.
-12. Within each pod, the the setup package is fetched from an artifact store and executed.
-13. Once app setup completes, the reconciler updates the CR status properties.
+12. Within each pod, the setup package is fetched from an artifact store and executed.
+13. Once the application setup completes, the reconciler updates the CR status properties.
 14. New status properties appear on the CR in the K8s KV store.
