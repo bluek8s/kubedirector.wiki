@@ -4,91 +4,70 @@ The application expert preparing an application for KubeDirector deployment is r
 
 The metadata for an application describes the services the cluster will provide, the "roles" that members (virtual hosts) can take on within the application cluster, the location of the runtime setup package, and the choices available to the user that deploys instances of this application.
 
-Each role will be associated with some container image and a set of services, with the services possibly determined by the deploying user's choices. A role can also have other characteristics such as an allowed number of role members, minimum memory size per member, or which directories to place on persistent storage.
+Each role will be associated with some container image and a set of services. A role can also have other characteristics such as an allowed number of role members or minimum memory size per member.
 
-A sample metadata document for a Spark cluster is provided below. Keep in mind that this document is *not* interpreted by any k8s service, but is instead used by KubeDirector.
+A sample metadata document for defining a Cassandra application instance is provided below. Keep in mind that this document is *not* interpreted by any k8s service, but is instead used by KubeDirector.
 
-The example below describes an arrangement that has one **master** role member, a variable number of **worker** role members, and a variable number of "**gateway**" role members. (A gateway in this example would be a designated cluster entrypoint and working sandbox used to limit direct access to the Spark installation.)
+This example describes an arrangement that has two or more **seed** role members and a variable number of "**worker**" role members. Two services are defined, both of which run on the members of either role. The final few properties declare that extra deployment steps must be taken to support systemd within the container and provide certain additional container privileges required by the app; also, if persistent storage is used to deploy this app, the "/data" directory should be placed there (along with other default persisted directories "/usr", "/opt", "/var", and "/etc").
 
-For simple illustration purposes this example also defines one user choice that controls whether sshd is run on the members of non-gateway roles. Note that it might instead be desirable to tie that configuration decision more directly to the presence/absence of gateways, which is a behavior that would also be expressible in the metadata.
+This is a simple app type definition in many respects. Roles can differ from each other in several ways, not only in the services that run on a role member but also in the container image and setup package used within the role. To keep this example straightforward, such role features are not used here. The "config" part of the app type definition can also be elaborated further to define deploy-time choices that affect which roles are active in a given instance and which services run on those roles; this example does not define any such choices.
 
 ```yaml
-catalog_id: mycompany/spark2
-version: '4.6'
-label:
-  name: Spark 2.1.1
-  description: Spark 2.1.1 with gateway nodes
-setup_package:
-  url: http://my.app.artifacts.server/mycompany/spark211/appconfig.tgz
-  checksum: a7342b0a4592d25d789d7b9002f3e7d5
-node_roles:
-- id: controller
-  image: quay.io/mycompany/spark211:4.6
-  cardinality: '1'
-- id: worker
-  image: quay.io/mycompany/spark211:4.6
-  cardinality: '0+'
-- id: gateway
-  image: quay.io/mycompany/edgenode:1.1
-  cardinality: '0+'
-services:
-- id: spark
+apiVersion: kubedirector.bluedata.com/v1alpha1
+kind: KubeDirectorApp
+metadata:
+  name: cassandra311
+spec:
   label:
-    name: Spark master
-  endpoint:
-    port: '7077'
-    is_dashboard: false
-- id: spark_master_ui
-  label:
-    name: Spark master (web UI)
-  endpoint:
-    port: '8080'
-    is_dashboard: true
-    url_scheme: http
-    path: '/'
-- id: spark_worker_ui
-  label:
-    name: Spark worker (web UI)
-  endpoint:
-    port: '8081'
-    is_dashboard: true
-    url_scheme: http
-    path: '/'
-- id: sshd
-  label:
-    name: SSH
-  endpoint:
-    port: '22'
-    is_dashboard: false
-config:
-  node_services:
-  - role_id: controller
-    service_ids:
-    - spark
-    - spark_master_ui
-  - role_id: worker
-    service_ids:
-    - spark_worker_ui
-  - role_id: gateway
-    service_ids:
-    - sshd
-  config_choices:
-  - id: core_ssh
+    name: Cassandra 3.11
+    description: Cassandra 3.11 on CentOS 7.x
+  distro_id: bluedata/cassandra311
+  version: '3.0'
+  image:
+    imageRepoTag: docker.io/bluedata/cassandra:3.0
+  setup_package:
+    config_api_version: 7
+    checksum: 3ed586747775a98ef780448addb70d73
+    import_url: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig.tgz
+  services:
+  - id: ssh
     label:
-      name: Enable SSH access to non-gateway nodes
-    type: boolean
-    selections:
-    - id: false
-    - id: true
-      config:
-        node_services:
-        - role_id: controller
-          service_ids:
-          - sshd
-        - role_id: worker
-          service_ids:
-          - sshd
-
+      name: SSH
+    endpoint:
+      port: '22'
+      is_dashboard: false
+    id: ssh
+  - id: cassandra
+    label:
+      name: cql
+    endpoint:
+      url_scheme: cql
+      port: '9042'
+      is_dashboard: false
+  node_roles:
+  - id: seed
+    cardinality: 2+
+  - id: worker
+    cardinality: 0+
+  config:
+    node_services:
+    - role_id: seed
+      service_ids:
+      - ssh
+      - cassandra
+    - role_id: worker
+      service_ids:
+      - ssh
+      - cassandra
+    selected_roles:
+    - seed
+    - worker
+  systemctlMounts: true
+  persist_dirs:
+  - "/data"
+  capabilities:
+  - SYS_RESOURCE
+  - IPC_LOCK
 ```
 
 ## Container Images
@@ -108,7 +87,7 @@ At runtime, the application will need to be configured with information about th
 
 Therefore the author of the catalog entry must provide that setup package for KubeDirector to use during cluster deployment. The setup package must be hosted at a webserver accessible by the k8s nodes. In the future, other methods of package hosting may be possible.
 
-An edited example of a startscript for the Spark application is provided below. Note that the setup package does not only contain this script; it will also contain some standard shell macro/utility definitions for reading the KubeDirector config file, and any application config file templates or other artifacts that the startscript will make use of.
+An edited example of a startscript for the Cassandra application is provided below. Note that the setup package does not only contain this script; it will also contain some standard shell macro/utility definitions for reading the KubeDirector config file, and any application config file templates or other artifacts that the startscript will make use of.
 
 ```bash
 #!/bin/bash
@@ -120,41 +99,22 @@ An edited example of a startscript for the Spark application is provided below. 
 
 source macros.sh # utilities common for all app setups
 
-# Put in place various config files that are more convenient to manage in
-# the app setup package rather than in the container image.
-mkdir -p /usr/lib/spark/spark-2.1.1-bin-hadoop2.7/conf
-cp -f spark-defaults.conf /usr/lib/spark/spark-2.1.1-bin-hadoop2.7/conf/spark-defaults.conf
+# Edit various app config file templates. The all-caps macros such as
+# GET_FQDN_LIST provide info from this container's KubeDirector-provided
+# configuration info.
+
+REPLACE_PATTERN @@@@SEEDS@@@@ /etc/cassandra/default.conf/cassandra.yaml GET_FQDN_LIST seed
+
+REPLACE_PATTERN @@@@LISTEN_ADDRESS@@@@ /etc/cassandra/default.conf/cassandra.yaml GET_NODE_FQDN
+
+REPLACE_PATTERN @@@@CONCURRENT_COMPACTORS@@@@ /etc/cassandra/default.conf/cassandra.yaml GET_TOTAL_VCORES
 
 # etc. ...
 
-# Edit various app config file templates. Note the use of macros
-# GET_SERVICE_URL and GET_FQDN_LIST which provide info from this container's
-# KubeDirector-provided configuration.
+# Start services appropriate to this member's role and the deployment choices.
+# This could use macros to determine the current member's role and the
+# appropriate services for that role; in this case however we know that both
+# the seed role and the worker role always want to run the cassandra service.
 
-REPLACE_PATTERN @@@@SPARK_MASTER@@@@ /usr/lib/spark/spark-2.1.1-bin-hadoop2.7/conf/spark-defaults.conf GET_SERVICE_URL spark_master controller
-
-REPLACE_PATTERN @@@@MASTER_HOST@@@@ /usr/lib/spark/spark-2.1.1-bin-hadoop2.7/conf/spark-env.sh GET_FQDN_LIST controller
-
-# etc. ...
-
-# Start services appropriate to this node's role and the deployment choices.
-# Uses additional macros such as CLUSTER_CONFIG_CHOICE, ROLE, and START_SERVICE.
-# This example takes a simple approach of launching services based on
-# hardcoded knowledge of role responsibility and the meaning of user choices;
-# alternately it could query the KubeDirector-provided configuration to find
-# services to launch.
-
-CORE_SSH_ENABLED="$(CLUSTER_CONFIG_CHOICE core_ssh)"
-
-if [[ "${ROLE}" == "controller" ]]; then 
-    START_SERVICE spark-master
-fi
-
-if [[ "${ROLE}" == "worker" ]]; then 
-    START_SERVICE spark-slave
-fi
-
-if [[ "${ROLE}" == "gateway" ]] || [[ "${CORE_SSH_ENABLED}" == "true" ]]; then 
-    START_SERVICE sshd
-fi
+REGISTER_START_SERVICE_SYSCTL cassandra cassandra
 ```
