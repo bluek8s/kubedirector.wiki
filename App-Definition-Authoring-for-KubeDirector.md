@@ -6,7 +6,7 @@ The metadata for an application describes the services the cluster will provide,
 
 Each role will be associated with some container image and a set of services. A role can also have other characteristics such as an allowed number of role members or minimum memory size per member.
 
-A sample metadata document for defining a Cassandra application instance is provided below. Keep in mind that this document is *not* interpreted by any k8s service, but is instead used by KubeDirector.
+A sample metadata document for defining a Cassandra application instance is provided below. This is a custom resource provided to the k8s API, but keep in mind that this document is *not* interpreted by any k8s service -- it is only used by KubeDirector.
 
 This example describes an arrangement that has two or more "**seed**" role members and a variable number of "**worker**" role members. Two services are defined, both of which run on the members of either role. The final few properties declare that extra deployment steps must be taken to support systemd within the container and provide certain additional container privileges required by the app; also, if persistent storage is used to deploy this app, the "/data" directory should be placed there (along with other default persisted directories "/usr", "/opt", "/var", and "/etc").
 
