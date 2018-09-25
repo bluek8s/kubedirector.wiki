@@ -10,11 +10,11 @@ KubeDirector maintains an internal cache of the per-application metadata. This i
 
 ### Validator
 
-The validator module is a webserver registered with K8s to provide admission control for the custom resources of KubeDirector app type definitions (KubeDirectorApp) and of KubeDirector-managed virtual clusters that instantiate those app types (KubeDirectorCluster). It enforces requirements that either are application-specific or are too complex for the validation schema in the custom resource definition. It is also responsible for protecting certain CR properties from being changed by clients other than KubeDirector.
+The validator module is a webserver registered with K8s to provide admission control for the custom resources (CRs) of KubeDirector app type definitions (KubeDirectorApp) and of KubeDirector-managed virtual clusters that instantiate those app types (KubeDirectorCluster). It enforces requirements that either are application-specific or are too complex for the validation schema in the custom resource definition. It is also responsible for protecting certain CR properties from being changed by clients other than KubeDirector.
 
 ### Informer
 
-The informer module watches the K8s API for creation, modification, or deletion of KubeDirectorCluster custom resources; it will notify the reconciler module if any such event occurs. It also will periodically invoke the reconciler even in the absence of such an event, to handle cases where the reconciler needs to take action after a long-running process completes, or to fix unexpected changes to the cluster.
+The informer module watches the K8s API for creation, modification, or deletion of the above custom resource types; it will notify the reconciler module if any such event occurs. It also will periodically invoke the reconciler even in the absence of such an event, to handle cases where the reconciler needs to take action after a long-running process completes, or to fix unexpected changes to the cluster.
 
 ### Reconciler, Observer, and Executor
 
@@ -31,7 +31,7 @@ Typically a given CR will be implemented by the following standard K8s resources
 
 The figures below show an example sequence of creating an application cluster through KubeDirector. A sequence for updating an existing cluster would be similar.
 
-This description concentrates on actions outside the standard K8s services; for example once a resource spec is presented to the K8s API we're not concerned with exactly how that resource is then persisted into the K8s KV store.
+This description concentrates on actions outside the standard K8s services; for example once a resource spec is presented to the K8s API we're not concerned with exactly how that resource is then persisted into the K8s key/value store.
 
 [[images/cluster_create_a.png]]
 
@@ -40,15 +40,15 @@ This description concentrates on actions outside the standard K8s services; for 
 3. The validator consults the app catalog and looks up the appropriate KubeDirectorApp info. If the KubeDirectorCluster spec is valid for that app (e.g. appropriate choices, number of replicas, minimum memory for role, etc.) then the request is OK'ed.
 4. The KubeDirectorCluster resource appears in the K8s KV store.
 5. The informer notices the resource and notifies the reconciler module in KubeDirector.
-6. The reconciler consults the app catalog for appropriate images, services, persistent storage volumes, etc. Through the executor, it asks the K8s API to create stateful sets, services, etc. and to update the KubeDirectorCluster object's status properties.
-7. Requested new and updated objects appear in the K8s KV store.
+6. The reconciler consults the app catalog for appropriate images, services, persistent storage volumes, etc. Through the executor, it asks the K8s API to create stateful sets, services, etc. and to update the KubeDirectorCluster resource's status properties.
+7. Requested new and updated resources appear in the K8s KV store.
 8. K8s begins creating pods to comply with stateful set replica counts.
 
 [[images/cluster_create_b.png]]
 
-9. The informer periodically hands the reconciler the current KubeDirectorCluster object (polling).
-10. The reconciler uses the observer to check on the current state of all related objects in the K8s store. Once all desired pods have become running pods, the reconciler proceeds to next steps.
+9. The informer periodically hands the reconciler the current KubeDirectorCluster resource (polling).
+10. The reconciler uses the observer to check on the current state of all related resources in the K8s store. Once all desired pods have become running pods, the reconciler proceeds to next steps.
 11. The reconciler uses the executor to inject configuration data into the pods, and an invocation that will fetch and run the application setup package.
 12. Within each pod, the setup package is fetched from an artifact store and executed.
-13. Once the application setup completes, the reconciler updates the CR status properties.
-14. New status properties appear on the KubeDirectorCluster in the K8s KV store.
+13. Once the application setup completes, the reconciler updates the KubeDirectorCluster's status properties.
+14. New status properties appear on the KubeDirectorCluster resource in the K8s KV store.
