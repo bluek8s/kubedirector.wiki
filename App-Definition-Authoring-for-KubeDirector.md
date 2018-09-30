@@ -24,31 +24,29 @@ spec:
   distro_id: bluedata/cassandra311
   version: '3.0'
   image:
-    imageRepoTag: docker.io/bluedata/cassandra:3.0
+    repoTag: docker.io/bluedata/cassandra:3.0
   setup_package:
     config_api_version: 7
-    checksum: 3ed586747775a98ef780448addb70d73
     import_url: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig.tgz
   services:
   - id: ssh
     label:
       name: SSH
     endpoint:
-      port: '22'
+      port: 22
       is_dashboard: false
-    id: ssh
   - id: cassandra
     label:
       name: cql
     endpoint:
+      port: 9042
       url_scheme: cql
-      port: '9042'
       is_dashboard: false
   node_roles:
   - id: seed
-    cardinality: 2+
+    cardinality: '2+'
   - id: worker
-    cardinality: 0+
+    cardinality: '0+'
   config:
     node_services:
     - role_id: seed
@@ -62,7 +60,7 @@ spec:
     selected_roles:
     - seed
     - worker
-  systemctlMounts: true
+  systemdRequired: true
   persist_dirs:
   - "/data"
   capabilities:
