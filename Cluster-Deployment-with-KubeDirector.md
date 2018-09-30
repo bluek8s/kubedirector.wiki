@@ -83,7 +83,7 @@ spec:
   serviceType: LoadBalancer
 status:
   cluster_service: svc-cassandra311-qnwdm
-  current_generation: 5
+  generation_uid: 58c90295-c29a-498d-a7f4-2ec14c3ac0d3
   roles:
   - members:
     - pod: cassandra311-seed-fvkwp-0
