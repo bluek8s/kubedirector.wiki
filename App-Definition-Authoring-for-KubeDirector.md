@@ -13,7 +13,7 @@ This example describes an arrangement that has two or more "**seed**" role membe
 This is a simple app type definition in many respects. Roles can differ from each other in several ways, not only in the services that run on a role member but also in the container image and setup package used within the role. To keep this example straightforward, such role features are not used here. The "config" part of the app type definition can also be elaborated further to define deploy-time choices that affect which roles are active in a given instance and which services run on those roles; this example does not define any such choices.
 
 ```yaml
-apiVersion: kubedirector.bluedata.com/v1alpha1
+apiVersion: kubedirector.bluedata.io/v1alpha1
 kind: KubeDirectorApp
 metadata:
   name: cassandra311
