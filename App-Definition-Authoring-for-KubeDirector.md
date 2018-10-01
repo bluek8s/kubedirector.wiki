@@ -68,6 +68,8 @@ spec:
   - IPC_LOCK
 ```
 
+For more details, see the [[complete spec for KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
+
 ## Container Images
 
 A container image for a role contains the application software already installed and ready to start after some final runtime configuration. Images can be shared among roles, but if the roles provide widely divergent services then it is better to use unique per-role images to minimize image size.
@@ -75,6 +77,8 @@ A container image for a role contains the application software already installed
 Note that each container in the cluster will be an independent network entity, likely running multiple services on the usual ports. Preparing the image will be very similar to installing the application on a bare-metal host.
 
 The images must be hosted on a container image repository, such as Docker Hub or quay.io, that will be accessible to the k8s nodes.
+
+Images must have Python installed, and the "curl" and "tar" utilities.
 
 ## Setup Package
 
@@ -116,3 +120,5 @@ REPLACE_PATTERN @@@@CONCURRENT_COMPACTORS@@@@ /etc/cassandra/default.conf/cassan
 
 REGISTER_START_SERVICE_SYSCTL cassandra cassandra
 ```
+
+Detailed documentation for startscript authoring is not yet available. See the "macros.sh" file in the example app setup packages for the available macros and comments on their functionality.
