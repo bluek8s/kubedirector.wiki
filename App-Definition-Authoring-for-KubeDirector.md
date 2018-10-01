@@ -42,13 +42,13 @@ spec:
       port: 9042
       url_scheme: cql
       is_dashboard: false
-  node_roles:
+  roles:
   - id: seed
     cardinality: '2+'
   - id: worker
     cardinality: '0+'
   config:
-    node_services:
+    role_services:
     - role_id: seed
       service_ids:
       - ssh
