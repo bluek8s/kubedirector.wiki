@@ -25,3 +25,9 @@ KubeDirector concepts can be approached from three perspectives:
 * [[KubeDirector Architecture Overview|KubeDirector-Architecture-Overview]]
 
 A first-time reader should approach those topics in the above order.
+
+## KubeDirector Data Formats
+
+[[Type Definitions for KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]] specifies the KubeDirectorApp object used for app definition authoring.
+
+[[Type Definitions for KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]] specifies the KubeDirectorCluster object used for virtual cluster deployment.
