@@ -19,7 +19,7 @@ These fundamental types are the building blocks of the major elements below.
 ### Image
 | Field                  | Description   |
 | ---------------------- | ------------- |
-| **repoTag**<br/>string | A Docker image to be pulled from a repository that is accessible to the k8s nodes. Examples: "my_dockerhub_username/my_repo:my_tag", "quay.io/my_quay_username/my_repo:my_tag" |
+| **repoTag**<br/>string | A Docker image to be pulled from a repository that is accessible to the k8s nodes. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 
 ### SetupPackage
 | Field                              | Description   |
