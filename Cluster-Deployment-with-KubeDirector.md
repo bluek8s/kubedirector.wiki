@@ -11,7 +11,7 @@ spec:
   app: cassandra311
   serviceType: LoadBalancer
   roles:
-  - name: seed
+  - id: seed
     members: 2
     resources:
       requests:
@@ -23,7 +23,7 @@ spec:
     storage:
       size: "40Gi"
       storageClassName: standard
-  - name: worker
+  - id: worker
     members: 1
     resources:
       requests:
@@ -56,8 +56,8 @@ metadata:
 spec:
   app: cassandra311
   roles:
-  - members: 2
-    name: seed
+  - id: seed
+    members: 2
     resources:
       limits:
         cpu: "2"
@@ -68,8 +68,8 @@ spec:
     storage:
       size: 40Gi
       storageClassName: standard
-  - members: 1
-    name: worker
+  - id: worker
+    members: 1
     resources:
       limits:
         cpu: "2"
@@ -85,7 +85,8 @@ status:
   cluster_service: svc-cassandra311-qnwdm
   generation_uid: 58c90295-c29a-498d-a7f4-2ec14c3ac0d3
   roles:
-  - members:
+  - id: seed
+    members:
     - pod: cassandra311-seed-fvkwp-0
       pvc: pvc-cassandra311-seed-fvkwp-0
       service: svc-cassandra311-seed-fvkwp-0
@@ -94,14 +95,13 @@ status:
       pvc: pvc-cassandra311-seed-fvkwp-1
       service: svc-cassandra311-seed-fvkwp-1
       state: ready
-    name: seed
     stateful_set: cassandra311-seed-fvkwp
-  - members:
+  - id: worker
+    members:
     - pod: cassandra311-worker-zqx95-0
       pvc: pvc-cassandra311-worker-zqx95-0
       service: svc-cassandra311-worker-zqx95-0
       state: ready
-    name: worker
     stateful_set: cassandra311-worker-zqx95
   state: ready
 ```
