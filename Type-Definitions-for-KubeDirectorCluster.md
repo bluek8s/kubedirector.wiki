@@ -1,3 +1,9 @@
+## Spec
+
+The virtual cluster definition and its component types. The spec is provided when the KubeDirectorCluster resource is created, and may be modified by PUT or PATCH later.
+
+Currently the only modifications supported are the adding/removal of roles and the changing of the role "members" value.
+
 ### PersistentStorageSpec
 | Field                           | Description   |
 | ------------------------------- | ------------- |
@@ -20,10 +26,38 @@
 | **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "NodePort" or "LoadBalancer". Optional: defaults to "NodePort". |
 | **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. |
 
+## Status
+
+Information about the virtual cluster that is available after deployment. Status is read-only; an operation that attempts to change the status will be rejected.
+
+### MemberStatus
+| Field                                                           | Description   |
+| --------------------------------------------------------------- | ------------- |
+| **state**<br/>string                          | Overall state of this role member. May be "create_pending", "creating", or "delete_pending", "deleting", or "ready". |
+| **pod**<br/>string                | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubeDirectorclusterstatus)). |
+| **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#service-v1-core) object that provides access to the service endpoints of this role member. |
+| **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
+
+### RoleStatus
+| Field                                               | Description   |
+| --------------------------------------------------- | ------------- |
+| **name**<br/>string                                 | Identifies a role in this cluster that has a nonzero members count specified. |
+| **stateful_set**<br/>string                         | The name of the [StatefulSet](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#statefulset-v1-apps) object that provides the pods for this role. |
+| **members**<br/>[MemberStatus](#memberstatus) array | Current state of the role members. |
+
+### KubeDirectorClusterStatus
+| Field                                         | Description   |
+| --------------------------------------------- | ------------- |
+| **state**<br/>string                          | Overall state of the cluster. May be "creating", "updating", or "ready". |
+| **generation_uid**<br/>string                 | A UID that changes each time the status object changes. Used internally by KubeDirector. |
+| **cluster_service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#service-v1-core) object that provides the "headless service" for the virtual cluster. The DNS subdomain for the virtual cluster will be: \<cluster_service_name>.\<namespace>.svc.cluster.local |
+| **roles**<br/>[RoleStatus](#rolestatus) array | Current state of the deployed roles. |
+
 ## KubeDirectorCluster
-| Field                                                    | Description   |
-| -------------------------------------------------------- | ------------- |
-| **apiVersion**<br/>string                                | Must be "kubedirector.bluedata.io/v1alpha1". |
-| **kind**<br/>string                                      | Must be "KubeDirectorCluster". |
+| Field                                                                  | Description   |
+| ---------------------------------------------------------------------- | ------------- |
+| **apiVersion**<br/>string                                              | Must be "kubedirector.bluedata.io/v1alpha1". |
+| **kind**<br/>string                                                    | Must be "KubeDirectorCluster". |
 | **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#objectmeta-v1-meta) | |
-| **spec**<br/>[KubeDirectorClusterSpec](#kubedirectorclusterspec) | |
+| **spec**<br/>[KubeDirectorClusterSpec](#kubedirectorclusterspec)       | |
+| **status**<br/>[KubeDirectorClusterStatus](#kubedirectorclusterstatus) | Read-only. Do not specify status when creating or updating the resource. |
