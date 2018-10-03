@@ -41,7 +41,7 @@ Information about the virtual cluster that is available after deployment. Status
 ### RoleStatus
 | Field                                               | Description   |
 | --------------------------------------------------- | ------------- |
-| **name**<br/>string                                 | Identifies a role in this cluster that has a nonzero members count specified. |
+| **id**<br/>string                                 | Identifies a role in this cluster that has a nonzero members count specified. |
 | **stateful_set**<br/>string                         | The name of the [StatefulSet](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#statefulset-v1-apps) object that provides the pods for this role. |
 | **members**<br/>[MemberStatus](#memberstatus) array | Current state of the role members. |
 
