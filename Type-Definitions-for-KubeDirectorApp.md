@@ -9,7 +9,7 @@ These fundamental types are the building blocks of the major elements below.
 | **url_scheme**<br/>string    | A well-known description of the protocol used to access the service. For user/client-informational purposes only. Optional. Examples: "https", "spark" |
 | **path**<br/>string          | A path used to access http/https (or similar) service endpoints, if the service is not at the "root" exposed at its port. For user/client-informational purposes only. Optional. |
 | **is_dashboard**<br/>boolean | Whether the service port+path is intended to be viewed in a web browser. For user/client-informational purposes only. Optional: defaults to false. |
-jjkjklkjkjk
+
 ### Label
 | Field                      | Description   |
 | -------------------------- | ------------- |
