@@ -33,7 +33,7 @@ Information about the virtual cluster that is available after deployment. Status
 ### MemberStatus
 | Field                                                           | Description   |
 | --------------------------------------------------------------- | ------------- |
-| **state**<br/>string                          | Overall state of this role member. May be "create_pending", "creating", or "delete_pending", "deleting", or "ready". |
+| **state**<br/>string                          | Overall state of this role member. May be "create_pending", "creating", "delete_pending", "deleting", "config_error", or "ready". |
 | **pod**<br/>string                | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubedirectorclusterstatus)). |
 | **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#service-v1-core) object that provides access to the service endpoints of this role member. |
 | **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
