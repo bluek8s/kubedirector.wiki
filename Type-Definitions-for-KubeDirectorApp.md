@@ -38,6 +38,7 @@ These types define the services that the app can provide, and how those services
 | **cardinality**<br/>string                          | Describes the allowed number of role members. If specified as an integer, that number is both min and max. If specified as an integer with the `+` symbol appended, that number is the min (with no max). Examples: "1", "0+", "2+" |
 | **image**<br/>[Image](#image)                       | The Docker image to be used for role members. Optional: can be left unspecified if the app resource specifies a default image. |
 | **setup_package**<br/>[SetupPackage](#setuppackage) | The app setup package to be used for role members. Optional: can be left unspecified if the app resource specifies a default app setup package. |
+| **persist_dirs**<br/>string array                   | The list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional: can be left unspecified if the app resource specifies a default directories list. Pattern per element: `^/.*[^/]$` |
 
 ### Service
 | Field                                  | Description   |
@@ -78,7 +79,7 @@ The top-level object spec and its k8s metadata.
 | **image**<br/>[Image](#image)                       | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. |
 | **setup_package**<br/>[SetupPackage](#setuppackage) | The default setup package to use when deploying role members. Optional. If omitted, every role must specify its own setup package. |
 | **config**<br/>[AppConfig](#appconfig)              | The selection of active roles and the associations of services with roles. |
-| **persist_dirs**<br/>string array                   | A list of filesystem directories to be placed on persistent shared storage (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Only top-level directories are currently supported. Optional. |
+| **persist_dirs**<br/>string array                   | The default list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional. Pattern per element: `^/.*[^/]$` |
 | **capabilities**<br/>string array                   | A list of Docker capabilities that will be added to the container SecurityContext for each deployed role member. Optional. |
 | **systemdRequired**<br/>boolean                     | Whether the app uses systemd to control its services. Optional: defaults to false. |
 
