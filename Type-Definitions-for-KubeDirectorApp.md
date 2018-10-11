@@ -1,3 +1,6 @@
+KubeDirector is in "alpha" development and this page documents data structures as per the current state of development. For documentation for a specific KubeDirector release, see:
+* [[KubeDirectorApp definition for KubeDirector v0.1.0|0.1.0-Type-Definitions-for-KubeDirectorApp]]
+
 ## Miscellaneous Components
 
 These fundamental types are the building blocks of the major elements below.
@@ -19,7 +22,7 @@ These fundamental types are the building blocks of the major elements below.
 ### Image
 | Field                  | Description   |
 | ---------------------- | ------------- |
-| **repoTag**<br/>string | A Docker image to be pulled from a repository that is accessible to the k8s nodes. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
+| **repoTag**<br/>string | A Docker image to be pulled from a registry that is accessible to the k8s nodes. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 
 ### SetupPackage
 | Field                              | Description   |
