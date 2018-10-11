@@ -1,3 +1,6 @@
+KubeDirector is in "alpha" development and this page documents data structures as per the current state of development. For documentation for a specific KubeDirector release, see:
+* [[KubeDirectorCluster definition for KubeDirector v0.1.0|0.1.0-Type-Definitions-for-KubeDirectorCluster]]
+
 ## Spec
 
 The virtual cluster definition and its component types. The spec is provided when the KubeDirectorCluster resource is created, and may be modified by PUT or PATCH later.
