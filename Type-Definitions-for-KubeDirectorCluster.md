@@ -37,6 +37,7 @@ Information about the virtual cluster that is available after deployment. Status
 | Field                                                           | Description   |
 | --------------------------------------------------------------- | ------------- |
 | **state**<br/>string                          | Overall state of this role member. May be "create_pending", "creating", "delete_pending", "deleting", "config_error", or "ready". |
+| **node_id**<br/>integer                       | A number assigned to members created in this cluster, from a monotonically increasing sequence. Unlike pod names, this ID will *not* be re-used if a role shrinks and then later expands. |
 | **pod**<br/>string                | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubedirectorclusterstatus)). |
 | **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#service-v1-core) object that provides access to the service endpoints of this role member. |
 | **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
@@ -54,6 +55,7 @@ Information about the virtual cluster that is available after deployment. Status
 | **state**<br/>string                          | Overall state of the cluster. May be "creating", "updating", or "ready". |
 | **generation_uid**<br/>string                 | A UID that changes each time the status object changes. Used internally by KubeDirector. |
 | **cluster_service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#service-v1-core) object that provides the "headless service" for the virtual cluster. The DNS subdomain for the virtual cluster will be: \<cluster_service_name>.\<namespace>.svc.cluster.local |
+| **last_node_id**<br/>integer | The most recent value from the sequence used to assign node_id values in each [MemberStatus](#MemberStatus). |
 | **roles**<br/>[RoleStatus](#rolestatus) array | Current state of the deployed roles. |
 
 ## KubeDirectorCluster
