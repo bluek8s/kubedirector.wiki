@@ -29,14 +29,14 @@ metadata:
 spec:
   label:
     name: Cassandra 3.11
-    description: Cassandra 3.11 on CentOS 7.x
+    description: Cassandra 3.11 on centos 7.x
   distro_id: bluedata/cassandra311
-  version: '3.0'
+  version: '3.1'
   image:
     repoTag: docker.io/bluedata/cassandra:3.0
   setup_package:
     config_api_version: 7
-    import_url: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig.tgz
+    import_url: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig-3.1.tgz
   services:
   - id: ssh
     label:
@@ -53,10 +53,13 @@ spec:
       is_dashboard: false
   roles:
   - id: seed
-    cardinality: '2+'
+    cardinality: 2+
   - id: worker
-    cardinality: '0+'
+    cardinality: 0+
   config:
+    selected_roles:
+    - seed
+    - worker
     role_services:
     - role_id: seed
       service_ids:
@@ -66,15 +69,12 @@ spec:
       service_ids:
       - ssh
       - cassandra
-    selected_roles:
-    - seed
-    - worker
-  systemdRequired: true
   persist_dirs:
   - "/data"
   capabilities:
   - SYS_RESOURCE
   - IPC_LOCK
+  systemdRequired: true
 ```
 
 For more details, see the [[complete spec for KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
