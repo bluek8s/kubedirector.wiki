@@ -46,7 +46,7 @@ These types define the services that the app can provide, and how those services
 ### Service
 | Field                                  | Description   |
 | -------------------------------------- | ------------- |
-| **id**<br/>string                      | Identifier unique among services within this app definition. Must be non-empty. |
+| **id**<br/>string                      | Identifier unique among services within this app definition. Must be non-empty and less than 16 characters long. Pattern: `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$` |
 | **label**<br/>[Label](#label)          | Service name and description. Optional. |
 | **endpoint**<br/>[Endpoint](#endpoint) | Network location for service access. Must be specified if service is intended for access from outside the virtual cluster. Optional. |
 
@@ -54,7 +54,7 @@ These types define the services that the app can provide, and how those services
 | Field                            | Description   |
 | -------------------------------- | ------------- |
 | **role_id**<br/>string           | Identifier for a role within this app definition. |
-| **service_ids**<br/>string array | Identifier for services within this app definition that will be present on members of the role. |
+| **service_ids**<br/>string array | Identifiers for services within this app definition that will be present on members of the role. |
 
 ## App Configuration
 
