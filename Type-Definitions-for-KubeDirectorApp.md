@@ -1,6 +1,10 @@
 KubeDirector is in "alpha" development and this page documents data structures as per the current state of development. For documentation for a specific KubeDirector release, see:
 * [[KubeDirectorApp definition for KubeDirector v0.1.0|0.1.0-Type-Definitions-for-KubeDirectorApp]]
 
+KubeDirectorApp is a definition of an application type, which can then be instantiated into virtual clusters using [[KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]].
+
+Once a KubeDirectorApp resource is created, it can be freely modified or deleted unless a current KubeDirectorCluster resource refers to it. While such a reference exists the KubeDirectorApp resource is immutable.
+
 ## Miscellaneous Components
 
 These fundamental types are the building blocks of the major elements below.
