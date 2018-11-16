@@ -1,17 +1,19 @@
 KubeDirector is in "alpha" development and this page documents data structures as per the current state of development. For documentation for a specific KubeDirector release, see:
 * [[KubeDirectorCluster definition for KubeDirector v0.1.0|0.1.0-Type-Definitions-for-KubeDirectorCluster]]
 
+KubeDirectorCluster is a representation of a virtual cluster; i.e. an instance of an application defined by [[KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
+
+Once a KubeDirectorCluster resource is created, only the spec.roles array of [RoleSpec](#rolespec) elements can be modified (by PUT or PATCH). Elements can be added to or removed from that array. An existing element in that array can be modified only if it currently has a zero value for its members property.
+
 ## Spec
 
-The virtual cluster definition and its component types. The spec is provided when the KubeDirectorCluster resource is created, and may be modified by PUT or PATCH later.
-
-Currently the only modifications supported are the adding/removal of roles and the changing of the role "members" value.
+The virtual cluster definition and its component types.
 
 ### PersistentStorageSpec
 | Field                           | Description   |
 | ------------------------------- | ------------- |
 | **size**<br/>string             | Size of the persistent storage volume to request. Value can be expressed in the same "quantity" format as CPU or memory resources. Examples: "40Gi", "1T" |
-| **storageClassName**<br/>string | Name of the storage class to request the volume from. |
+| **storageClassName**<br/>string | Name of the storage class to request the volume from. Optional: defaults to the storage class specified in KubeDirector's configuration, or to "standard" if not specified there. |
 
 ### RoleSpec
 | Field                                                           | Description   |
