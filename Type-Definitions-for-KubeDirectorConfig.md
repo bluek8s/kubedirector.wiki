@@ -1,0 +1,17 @@
+KubeDirector is in "alpha" development and this page documents data structures as per the current state of development.
+
+KubeDirectorConfig is a representation of a configuration set for KubeDirector. Currently only a global configuration (affecting all KubeDirector-managed virtual clusters) is supported; that KubeDirectorConfig resource must be named "kd-global-config" and placed in the same namespace as the KubeDirector deployment.
+
+## KubeDirectorConfigSpec
+
+| Field                           | Description   |
+| ------------------------------- | ------------- |
+| **defaultStorageClassName**<br/>string | Name of the storage class to use for a role that requests persistent storage but does not specify a storage class. Optional: defaults to "standard". |
+
+## KubeDirectorConfig
+| Field                                                                  | Description   |
+| ---------------------------------------------------------------------- | ------------- |
+| **apiVersion**<br/>string                                              | Must be "kubedirector.bluedata.io/v1alpha1". |
+| **kind**<br/>string                                                    | Must be "KubeDirectorConfig". |
+| **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#objectmeta-v1-meta) | Note that metadata.name must have the value "kd-global-config". |
+| **spec**<br/>[KubeDirectorConfigSpec](#kubedirectorconfigspec)       | |
