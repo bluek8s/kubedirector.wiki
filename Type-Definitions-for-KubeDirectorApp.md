@@ -77,7 +77,7 @@ Note that future versions of KubeDirectorApp will introduce "config choices" tha
 
 The top-level object spec and its k8s metadata.
 
-## KubeDirectorAppSpec
+### KubeDirectorAppSpec
 | Field                                               | Description   |
 | --------------------------------------------------- | ------------- |
 | **label**<br/>[Label](#label)                       | Description of the app. |
@@ -90,7 +90,7 @@ The top-level object spec and its k8s metadata.
 | **capabilities**<br/>string array                   | A list of Docker capabilities that will be added to the container SecurityContext for each deployed role member. Optional. |
 | **systemdRequired**<br/>boolean                     | Whether the app uses systemd to control its services. Optional: defaults to false. |
 
-## KubeDirectorApp
+### KubeDirectorApp
 | Field                                                    | Description   |
 | -------------------------------------------------------- | ------------- |
 | **apiVersion**<br/>string                                | Must be "kubedirector.bluedata.io/v1alpha1". |
