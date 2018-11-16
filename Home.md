@@ -31,3 +31,5 @@ A first-time reader should approach those topics in the above order.
 [[Type Definitions for KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]] specifies the KubeDirectorApp object used for app definition authoring.
 
 [[Type Definitions for KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]] specifies the KubeDirectorCluster object used for virtual cluster deployment.
+
+[[Type Definitions for KubeDirectorConfig|Type-Definitions-for-KubeDirectorConfig]] specifies the KubeDirectorConfig object used for administrative configuration of KubeDirector.
