@@ -3,7 +3,9 @@ KubeDirector is in "alpha" development and this page documents data structures a
 
 KubeDirectorCluster is a representation of a virtual cluster; i.e. an instance of an application defined by [[KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
 
-Once a KubeDirectorCluster resource is created, only the spec.roles array of [RoleSpec](#rolespec) elements can be modified (by PUT or PATCH). Elements can be added to or removed from that array. An existing element in that array can be modified only if it currently has a zero value for its members property.
+Once a KubeDirectorCluster resource is created, only the spec.serviceType property or the spec.roles array can be modified (by PUT or PATCH).
+
+[RoleSpec](#rolespec) elements can be added to or removed from spec.roles. Also, an existing element in that array can be modified if it currently has a zero value for its members property.
 
 ## Spec
 
@@ -28,7 +30,7 @@ The virtual cluster definition and its component types.
 | Field                                     | Description   |
 | ----------------------------------------- | ------------- |
 | **app**<br/>string                        | Name of the KubeDirectorApp object used to define the app for this virtual cluster. |
-| **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "NodePort" or "LoadBalancer". Optional: defaults to "NodePort". |
+| **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "NodePort" or "LoadBalancer". Optional: defaults to the service type specified in KubeDirector's configuration, or to "NodePort" if not specified there. |
 | **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. |
 
 ## Status
