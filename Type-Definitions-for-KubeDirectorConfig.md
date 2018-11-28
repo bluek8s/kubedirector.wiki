@@ -7,6 +7,7 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 | Field                           | Description   |
 | ------------------------------- | ------------- |
 | **defaultStorageClassName**<br/>string | Name of the storage class to use for a role that requests persistent storage but does not specify a storage class. Optional: defaults to "standard". |
+| **defaultServiceType**<br/>string | Name of the service type to use for a virtual cluster that does not specify a service type. May be "NodePort" or "LoadBalancer". Optional: defaults to "NodePort". |
 
 ## KubeDirectorConfig
 | Field                                                                  | Description   |
