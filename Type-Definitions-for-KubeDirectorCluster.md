@@ -3,7 +3,7 @@ KubeDirector is in "alpha" development and this page documents data structures a
 
 KubeDirectorCluster is a representation of a virtual cluster; i.e. an instance of an application defined by [[KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
 
-Once a KubeDirectorCluster resource is created, only the spec.serviceType property or the spec.roles array can be modified (by PUT or PATCH).
+Once a KubeDirectorCluster resource is created, the spec.app property value cannot be modified. The spec.serviceType property value or the spec.roles array can be modified (by PUT or PATCH).
 
 [RoleSpec](#rolespec) elements can be added to or removed from spec.roles. Also, an existing element in that array can be modified if it currently has a zero value for its members property.
 
