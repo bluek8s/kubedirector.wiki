@@ -79,7 +79,7 @@ The top-level object spec and its k8s metadata.
 | **version**<br/>string                              | Identifier for this version of the app. Note that this is the version of the KubeDirectorApp form of the app, not necessarily the version of the application software itself. |
 | **default_image_repo_tag**<br/>string               | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 | **config_schema_version**<br/>integer | The setup config API version used by the setup package (if any). Currently must be 7. |
-| **default_config_package**<br/>null or [ConfigPackage](#configpackage) | The default app setup package to use when deploying role members (null indicates "no package"). Optional. If omitted, every role must specify its own setup package. |
+| **default_config_package**<br/>null or [ConfigPackage](#configpackage) | The default app setup package to use when deploying role members (null indicates "no package"). Optional: defaults to null. |
 | **config**<br/>[AppConfig](#appconfig)              | The selection of active roles and the associations of services with roles. |
 | **persist_dirs**<br/>string array                   | The default list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional. Pattern per element: `^/.*[^/]$` |
 | **capabilities**<br/>string array                   | A list of Docker capabilities that will be added to the container SecurityContext for each deployed role member. Optional. |
