@@ -32,11 +32,10 @@ spec:
     description: Cassandra 3.11 on centos 7.x
   distro_id: bluedata/cassandra311
   version: '3.1'
-  image:
-    repoTag: docker.io/bluedata/cassandra:3.0
-  setup_package:
-    config_api_version: 7
-    import_url: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig-3.1.tgz
+  default_image_repo_tag: docker.io/bluedata/cassandra:3.0
+  config_schema_version: 7
+  default_config_package:
+    package_url: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig-3.1.tgz
   services:
   - id: ssh
     label:
@@ -100,9 +99,9 @@ If a setup package is specified for a role, then KubeDirector will automatically
 
 If the virtual cluster is later resized/reconfigured, KubeDirector will update the in-container config files as necessary, and in some cases invoke the startscript again to allow the app configuration to change in response.
 
-Therefore if this kind of runtime configuration is required, the author of the app definition must provide that setup package. The setup package must be a tgz archive hosted at a webserver accessible by the k8s nodes. (In the future, other methods of package hosting may be possible.)
+Therefore if this kind of runtime configuration is required, the author of the app definition must provide that setup package. The setup package must be a tgz archive. That archive can either be hosted at a webserver accessible by the k8s nodes (in the future, other methods of package hosting may be possible) or a file in the filesystem of the container image.
 
-That tgz archive must contain a directory, and within that directory an executable script named "startscript". It may also contain any other scripts or artifacts that will be in turn used by "startscript".
+That archive must contain a directory, and within that directory an executable script named "startscript". It may also contain any other scripts or artifacts that will be in turn used by "startscript".
 
 The startscript will be invoked at three different lifecycle events, with the following command-line arguments. In the cases where a list of FQDNs is provided, the list is a single string composed of comma-separated FQDNs.
 
