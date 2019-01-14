@@ -1,6 +1,6 @@
 The end user creates a cluster by providing a custom resource (CR) specification to K8s, for example by using "kubectl create". The CR spec identifies the relevant KubeDirector app type definition (KubeDirectorApp resource), configures the roles, and provides selection values for available choices. KubeDirector will validate CRs to ensure that they are legal for that application type.
 
-A CR spec for an instance of the example Cassandra application is shown below. This example specifies 2 "seed" role members and one "worker" role member. As this application is being placed on GKE, the LoadBalancer service type is declared. Persistent shared storage is also requested.
+A CR spec for an instance of the example Cassandra application is shown below. This example specifies 2 "seed" role members and one "worker" role member. 40Gi of persistent shared storage is also requested for each member in each role.
 
 ```yaml
 apiVersion: kubedirector.bluedata.io/v1alpha1
@@ -9,7 +9,6 @@ metadata:
   name: mycluster
 spec:
   app: cassandra311
-  serviceType: LoadBalancer
   roles:
   - id: seed
     members: 2
@@ -22,7 +21,6 @@ spec:
         cpu: "2"
     storage:
       size: "40Gi"
-      storageClassName: standard
   - id: worker
     members: 1
     resources:
@@ -34,7 +32,6 @@ spec:
         cpu: "2"
     storage:
       size: "40Gi"
-      storageClassName: standard
 ```
 
 For more details, see the [[complete spec for KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]].
