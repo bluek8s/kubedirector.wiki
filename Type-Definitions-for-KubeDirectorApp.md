@@ -23,16 +23,10 @@ These fundamental types are the building blocks of the major elements below.
 | **name**<br/>string        | Short name. Must be non-empty. |
 | **description**<br/>string | Long descriptive phrase. Optional. |
 
-### Image
-| Field                  | Description   |
-| ---------------------- | ------------- |
-| **repoTag**<br/>string | A Docker image to be pulled from a registry that is accessible to the k8s nodes. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
-
-### SetupPackage
+### ConfigPackage
 | Field                              | Description   |
 | ---------------------------------- | ------------- |
-| **import_url**<br/>string          | An app setup package to be downloaded from an http(s) service that is accessible to the k8s container network. Pattern: `^https?://.+\.tgz$` |
-| **config_api_version**<br/>integer | The setup config API version used by the setup package. Currently must be 7. |
+| **package_url**<br/>string         | An app setup package to be downloaded from an http(s) service that is accessible to the k8s container network, or taken from a filepath in the container image's filesystem. Pattern: `^(file\|https?)://.+\.tgz$` |
 
 ## Role, Service, and Role/Service Association
 
@@ -43,9 +37,9 @@ These types define the services that the app can provide, and how those services
 | --------------------------------------------------- | ------------- |
 | **id**<br/>string                                   | Identifier unique among roles within this app definition. Must be non-empty. |
 | **cardinality**<br/>string                          | Describes the allowed number of role members. If specified as an integer, that number is both min and max. If specified as an integer with the `+` symbol appended, that number is the min (with no max). Examples: "1", "0+", "2+" |
-| **image**<br/>[Image](#image)                       | The Docker image to be used for role members. Optional: can be left unspecified if the app resource specifies a default image. |
-| **setup_package**<br/>[SetupPackage](#setuppackage) | The app setup package to be used for role members. Optional: can be left unspecified if the app resource specifies a default app setup package. |
-| **persist_dirs**<br/>string array                   | The list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional: can be left unspecified if the app resource specifies a default directories list. Pattern per element: `^/.*[^/]$` |
+| **image_repo_tag**<br/>string                       | The Docker image to be used for role members. Optional: can be left unspecified if the app resource specifies a default_image_repo_tag. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
+| **config_package**<br/>null or [ConfigPackage](#configpackage) | The app setup package to be used for role members (null indicates "no package"). Optional: can be left unspecified if the app resource specifies a default_config_package. |
+| **persist_dirs**<br/>string array                   | The list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional: can be left unspecified if the app resource specifies a default persist_dirs list. Pattern per element: `^/.*[^/]$` |
 
 ### Service
 | Field                                  | Description   |
@@ -83,8 +77,9 @@ The top-level object spec and its k8s metadata.
 | **label**<br/>[Label](#label)                       | Description of the app. |
 | **distro_id**<br/>string                            | Identifier that will remain constant across multiple versions of the same app. |
 | **version**<br/>string                              | Identifier for this version of the app. Note that this is the version of the KubeDirectorApp form of the app, not necessarily the version of the application software itself. |
-| **image**<br/>[Image](#image)                       | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. |
-| **setup_package**<br/>[SetupPackage](#setuppackage) | The default setup package to use when deploying role members. Optional. If omitted, every role must specify its own setup package. |
+| **default_image_repo_tag**<br/>string               | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
+| **config_schema_version**<br/>integer | The setup config API version used by the setup package (if any). Currently must be 7. |
+| **default_config_package**<br/>null or [ConfigPackage](#configpackage) | The default app setup package to use when deploying role members (null indicates "no package"). Optional. If omitted, every role must specify its own setup package. |
 | **config**<br/>[AppConfig](#appconfig)              | The selection of active roles and the associations of services with roles. |
 | **persist_dirs**<br/>string array                   | The default list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional. Pattern per element: `^/.*[^/]$` |
 | **capabilities**<br/>string array                   | A list of Docker capabilities that will be added to the container SecurityContext for each deployed role member. Optional. |
