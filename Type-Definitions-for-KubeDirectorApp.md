@@ -71,15 +71,17 @@ Note that future versions of KubeDirectorApp will introduce "config choices" tha
 
 The top-level object spec and its k8s metadata.
 
+Properties marked with &nbsp;&dagger; can be set when creating or editing. They are used to provide defaults for other properties. These marked properties will not themselves be present in the KubeDirectorApp resource when it is fetched back from k8s.
+
 ### KubeDirectorAppSpec
 | Field                                               | Description   |
 | --------------------------------------------------- | ------------- |
 | **label**<br/>[Label](#label)                       | Description of the app. |
 | **distro_id**<br/>string                            | Identifier that will remain constant across multiple versions of the same app. |
 | **version**<br/>string                              | Identifier for this version of the app. Note that this is the version of the KubeDirectorApp form of the app, not necessarily the version of the application software itself. |
-| **default_image_repo_tag**<br/>string               | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
+| **default_image_repo_tag**&nbsp;&dagger;<br/>string               | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 | **config_schema_version**<br/>integer | The setup config API version used by the setup package (if any). Currently must be 7. |
-| **default_config_package**<br/>null or [ConfigPackage](#configpackage) | The default app setup package to use when deploying role members (null indicates "no package"). Optional: defaults to null. |
+| **default_config_package**&nbsp;&dagger;<br/>null or [ConfigPackage](#configpackage) | The default app setup package to use when deploying role members (null indicates "no package"). Optional: defaults to null. |
 | **config**<br/>[AppConfig](#appconfig)              | The selection of active roles and the associations of services with roles. |
 | **persist_dirs**<br/>string array                   | The default list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional. Pattern per element: `^/.*[^/]$` |
 | **capabilities**<br/>string array                   | A list of Docker capabilities that will be added to the container SecurityContext for each deployed role member. Optional. |
