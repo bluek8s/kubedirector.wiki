@@ -38,7 +38,7 @@ These types define the services that the app can provide, and how those services
 | **id**<br/>string                                   | Identifier unique among roles within this app definition. Must be non-empty. |
 | **cardinality**<br/>string                          | Describes the allowed number of role members. If specified as an integer, that number is both min and max. If specified as an integer with the `+` symbol appended, that number is the min (with no max). Examples: "1", "0+", "2+" |
 | **image_repo_tag**<br/>string                       | The Docker image to be used for role members. Optional: can be left unspecified if the app resource specifies a default_image_repo_tag. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
-| **config_package**<br/>null or [ConfigPackage](#configpackage) | The app setup package to be used for role members (null indicates "no package"). Optional: can be left unspecified if the app resource specifies a default_config_package. |
+| **config_package**<br/>null or [ConfigPackage](#configpackage) | The app setup package to be used for role members (null indicates "no package"). Optional: if unspecified, the app resource's default_config_package value will be used. |
 | **persist_dirs**<br/>string array                   | The list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional: can be left unspecified if the app resource specifies a default persist_dirs list. Pattern per element: `^/.*[^/]$` |
 
 ### Service
