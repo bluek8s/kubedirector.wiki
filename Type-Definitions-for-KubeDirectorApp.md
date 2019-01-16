@@ -71,7 +71,7 @@ Note that future versions of KubeDirectorApp will introduce "config choices" tha
 
 The top-level object spec and its k8s metadata.
 
-Properties marked with &nbsp;&dagger; can be set when creating or editing. They are used to provide defaults for other properties. These marked properties will not themselves be present in the KubeDirectorApp resource when it is fetched back from k8s.
+Properties marked with &nbsp;&dagger; will not be present in the KubeDirectorApp resource when it is fetched back from k8s. They can however can be set when creating or editing the resource. They are used to provide defaults for other properties.
 
 ### KubeDirectorAppSpec
 | Field                                               | Description   |
