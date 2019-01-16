@@ -39,7 +39,7 @@ These types define the services that the app can provide, and how those services
 | **cardinality**<br/>string                          | Describes the allowed number of role members. If specified as an integer, that number is both min and max. If specified as an integer with the `+` symbol appended, that number is the min (with no max). Examples: "1", "0+", "2+" |
 | **image_repo_tag**<br/>string                       | The Docker image to be used for role members. Optional: can be left unspecified if the app resource specifies a default_image_repo_tag. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 | **config_package**<br/>null or [ConfigPackage](#configpackage) | The app setup package to be used for role members (null indicates "no package"). Optional: if unspecified, the app resource's default_config_package value will be used. |
-| **persist_dirs**<br/>string array                   | The list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional: can be left unspecified if the app resource specifies a default persist_dirs list. Pattern per element: `^/.*[^/]$` |
+| **persist_dirs**<br/>string array                   | The list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional: can be left unspecified if the app resource specifies a default_persist_dirs. Pattern per element: `^/.*[^/]$` |
 
 ### Service
 | Field                                  | Description   |
@@ -82,8 +82,8 @@ Properties marked with &nbsp;&dagger; can be set when creating or editing. They 
 | **default_image_repo_tag**&nbsp;&dagger;<br/>string               | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 | **config_schema_version**<br/>integer | The setup config API version used by the setup package (if any). Currently must be 7. |
 | **default_config_package**&nbsp;&dagger;<br/>null or [ConfigPackage](#configpackage) | The default app setup package to use when deploying role members (null indicates "no package"). Optional: defaults to null. |
+| **default_persist_dirs**&nbsp;&dagger;<br/>string array | The default list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional. Pattern per element: `^/.*[^/]$` |
 | **config**<br/>[AppConfig](#appconfig)              | The selection of active roles and the associations of services with roles. |
-| **persist_dirs**<br/>string array                   | The default list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional. Pattern per element: `^/.*[^/]$` |
 | **capabilities**<br/>string array                   | A list of Docker capabilities that will be added to the container SecurityContext for each deployed role member. Optional. |
 | **systemdRequired**<br/>boolean                     | Whether the app uses systemd to control its services. Optional: defaults to false. |
 
