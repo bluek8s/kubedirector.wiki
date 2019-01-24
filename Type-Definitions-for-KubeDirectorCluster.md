@@ -15,7 +15,7 @@ The virtual cluster definition and its component types.
 | Field                           | Description   |
 | ------------------------------- | ------------- |
 | **size**<br/>string             | Size of the persistent storage volume to request. Value can be expressed in the same "quantity" format as CPU or memory resources. Examples: "40Gi", "1T" |
-| **storageClassName**<br/>string | Name of the storage class to request the volume from. Optional: defaults to the storage class specified in KubeDirector's configuration, or to "standard" if not specified there. |
+| **storageClassName**<br/>string | Name of the storage class to request the volume from. Optional: defaults to the storage class specified in KubeDirector's configuration, or if not specified there then to the K8s default storage class. |
 
 ### RoleSpec
 | Field                                                           | Description   |
@@ -30,7 +30,7 @@ The virtual cluster definition and its component types.
 | Field                                     | Description   |
 | ----------------------------------------- | ------------- |
 | **app**<br/>string                        | Name of the KubeDirectorApp object used to define the app for this virtual cluster. |
-| **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "NodePort" or "LoadBalancer". Optional: defaults to the service type specified in KubeDirector's configuration, or to "NodePort" if not specified there. |
+| **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "NodePort" or "LoadBalancer". Optional: defaults to the service type specified in KubeDirector's configuration, or if not specified there then to "LoadBalancer". |
 | **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. |
 
 ## Status
