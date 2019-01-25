@@ -24,7 +24,7 @@ The virtual cluster definition and its component types.
 | **members**<br/>integer                                         | How many role members to deploy. Must be valid according to the declared role cardinality. Optional: defaults to the valid minimum. |
 | **resources**<br/>[ResourceRequirements](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#resourcerequirements-v1-core) | Container resource requirements to be applied to each deployed role member. Currently, memory and CPU limits must be specified. |
 | **env**<br/>[EnvVar](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#envvar-v1-core) array | Container environment variables to be set for each deployed role member. Only name and value (not valueFrom) properties supported. |
-| **storage**<br/>[PersistentStorageSpec](#persistentstoragespec) | Requirement for persistent shared storage for each role member. Optional. |
+| **storage**<br/>[PersistentStorageSpec](#persistentstoragespec) | Requirement for persistent shared storage for each role member. Optional. If omitted, the role's members will not use persistent storage. |
 
 ### KubeDirectorClusterSpec
 | Field                                     | Description   |
