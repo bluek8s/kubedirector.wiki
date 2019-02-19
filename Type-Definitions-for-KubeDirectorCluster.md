@@ -1,4 +1,5 @@
 KubeDirector is in "alpha" development and this page documents data structures as per the current state of development. For documentation for a specific KubeDirector release, see:
+* [[KubeDirectorCluster definition for KubeDirector v0.2.0|0.2.0-Type-Definitions-for-KubeDirectorCluster]]
 * [[KubeDirectorCluster definition for KubeDirector v0.1.0|0.1.0-Type-Definitions-for-KubeDirectorCluster]]
 
 KubeDirectorCluster is a representation of a virtual cluster; i.e. an instance of an application defined by [[KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
