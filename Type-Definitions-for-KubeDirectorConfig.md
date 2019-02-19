@@ -1,4 +1,5 @@
-KubeDirector is in "alpha" development and this page documents data structures as per the current state of development.
+KubeDirector is in "alpha" development and this page documents data structures as per the current state of development. For documentation for a specific KubeDirector release, see:
+* [[KubeDirectorConfig definition for KubeDirector v0.2.0|0.2.0-Type-Definitions-for-KubeDirectorConfig]]
 
 KubeDirectorConfig is a representation of an administrative configuration set for KubeDirector. Currently only a global configuration (affecting all KubeDirector-managed virtual clusters) is supported; that KubeDirectorConfig resource must be named "kd-global-config" and placed in the same namespace as the KubeDirector deployment.
 
