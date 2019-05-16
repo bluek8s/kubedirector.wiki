@@ -30,7 +30,7 @@ The virtual cluster definition and its component types.
 ### KubeDirectorClusterSpec
 | Field                                     | Description   |
 | ----------------------------------------- | ------------- |
-| **app**<br/>string                        | Name of the KubeDirectorApp object used to define the app for this virtual cluster. |
+| **app**<br/>string                        | Name of the KubeDirectorApp object used to define the app for this virtual cluster. The namespace of the KubeDirectorCluster will first be checked for a KubeDirectorApp with this name; if none is found, the namespace of the KubeDirector deployment will then be checked. |
 | **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "NodePort" or "LoadBalancer". Optional: defaults to the service type specified in KubeDirector's configuration, or if not specified there then to "LoadBalancer". |
 | **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. |
 
