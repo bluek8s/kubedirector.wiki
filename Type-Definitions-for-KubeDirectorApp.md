@@ -41,6 +41,7 @@ These types define the services that the app can provide, and how those services
 | **image_repo_tag**<br/>string                       | The Docker image to be used for role members. Optional: can be left unspecified if the app resource specifies a default_image_repo_tag. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 | **config_package**<br/>null or [ConfigPackage](#configpackage) | The app setup package to be used for role members (null indicates "no package"). Optional: if unspecified, the app resource's default_config_package value will be used. |
 | **persist_dirs**<br/>string array                   | The list of filesystem directories to be placed on persistent shared storage for role members (if requested), along with the default set of directories "/usr", "/opt", "/var", and "/etc". Optional: can be left unspecified if the app resource specifies a default_persist_dirs. Pattern per element: `^/.*[^/]$` |
+| **min_resources**<br/>resources object               | Any required resource amounts for this role, in the same form used to specify limits or requests in [ResourceRequirements](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#resourcerequirements-v1-core). If a minimum value for a kind of resource is specified here, then a KubeDirectorCluster instantiating a virtual cluster for this app must request at least that amount in its relevant role spec. |
 
 ### Service
 | Field                                  | Description   |
