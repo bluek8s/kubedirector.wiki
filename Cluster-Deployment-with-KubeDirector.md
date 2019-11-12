@@ -42,11 +42,10 @@ After the CR has been created, a user can read it (for example by using "kubectl
 apiVersion: kubedirector.bluedata.io/v1alpha1
 kind: KubeDirectorCluster
 metadata:
-  clusterName: ""
   creationTimestamp: 2018-09-24T05:10:19Z
   finalizers:
   - kubedirector.bluedata.io/cleanup
-  generation: 0
+  generation: 2
   name: mycluster
   namespace: default
   resourceVersion: "383082"
@@ -81,27 +80,31 @@ spec:
       storageClassName: standard
   serviceType: LoadBalancer
 status:
-  cluster_service: svc-cassandra311-qnwdm
+  cluster_service: svc-2lrfk
   generation_uid: 58c90295-c29a-498d-a7f4-2ec14c3ac0d3
+  lastNodeID: 4
   roles:
   - id: seed
     members:
-    - pod: cassandra311-seed-fvkwp-0
-      pvc: pvc-cassandra311-seed-fvkwp-0
-      service: svc-cassandra311-seed-fvkwp-0
-      state: ready
-    - pod: cassandra311-seed-fvkwp-1
-      pvc: pvc-cassandra311-seed-fvkwp-1
-      service: svc-cassandra311-seed-fvkwp-1
-      state: ready
-    stateful_set: cassandra311-seed-fvkwp
+    - nodeID: 1
+      pod: kd-fx874-0
+      pvc: pvc-kd-fx874-0
+      service: svc-kd-fx874-0
+      state: create_pending
+    - nodeID: 2
+      pod: kd-fx874-1
+      pvc: pvc-kd-fx874-1
+      service: svc-kd-fx874-1
+      state: create_pending
+    statefulSet: kd-fx874
   - id: worker
     members:
-    - pod: cassandra311-worker-zqx95-0
-      pvc: pvc-cassandra311-worker-zqx95-0
-      service: svc-cassandra311-worker-zqx95-0
-      state: ready
-    stateful_set: cassandra311-worker-zqx95
+    - nodeID: 3
+      pod: kd-7jln8-0
+      pvc: pvc-kd-7jln8-0
+      service: svc-kd-7jln8-0
+      state: create_pending
+    statefulSet: kd-7jln8
   state: ready
 ```
 
