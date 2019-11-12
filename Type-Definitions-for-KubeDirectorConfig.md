@@ -5,16 +5,23 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 
 ## KubeDirectorConfigSpec
 
-| Field                           | Description   |
-| ------------------------------- | ------------- |
+| Field                                  | Description   |
+| -------------------------------------- | ------------- |
 | **defaultStorageClassName**<br/>string | Name of the storage class to use for a role that requests persistent storage but does not specify a storage class, instead of using the K8s default storage class. Optional. |
-| **defaultServiceType**<br/>string | Name of the service type to use for a virtual cluster that does not specify a service type. May be "NodePort" or "LoadBalancer". Optional: defaults to "LoadBalancer". |
-| **nativeSystemdSupport**<br/>boolean | Whether the K8s platform natively supports systemd inside virtual cluster members, without additional action required from KubeDirector. This should be set true if K8s is running in a RHEL or CentOS environment (OS version 7.2 or later), but should usually be false for K8s in a typical "cloud" environment. Optional: defaults to false. |
+| **defaultServiceType**<br/>string      | Name of the service type to use for a virtual cluster that does not specify a service type. May be "ClusterIP", "NodePort", or "LoadBalancer". Optional: defaults to "LoadBalancer". |
+| **nativeSystemdSupport**<br/>boolean   | Whether the K8s platform natively supports systemd inside virtual cluster members, without additional action required from KubeDirector. This should be set true if K8s is running in a RHEL or CentOS environment (OS version 7.2 or later), but should usually be false for K8s in a typical "cloud" environment. Optional: defaults to false. |
+
+### KubeDirectorConfigStatus
+| Field                                         | Description   |
+| --------------------------------------------- | ------------- |
+| **state**<br/>string                          | Overall state of the config. May be "creating" or "ready". |
+| **generationUID**<br/>string                  | A UID that changes each time the status object changes. Used internally by KubeDirector. |
 
 ## KubeDirectorConfig
-| Field                                                                  | Description   |
-| ---------------------------------------------------------------------- | ------------- |
-| **apiVersion**<br/>string                                              | Must be "kubedirector.bluedata.io/v1alpha1". |
-| **kind**<br/>string                                                    | Must be "KubeDirectorConfig". |
-| **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#objectmeta-v1-meta) | The metadata.name property must have the value "kd-global-config". |
+| Field                                                                | Description   |
+| -------------------------------------------------------------------- | ------------- |
+| **apiVersion**<br/>string                                            | Must be "kubedirector.bluedata.io/v1alpha1". |
+| **kind**<br/>string                                                  | Must be "KubeDirectorConfig". |
+| **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#objectmeta-v1-meta) | The metadata.name property must have the value "kd-global-config". |
 | **spec**<br/>[KubeDirectorConfigSpec](#kubedirectorconfigspec)       | |
+| **status**<br/>[KubeDirectorConfigStatus](#kubedirectorconfigstatus) | Read-only. Do not specify status when creating or updating the resource. Can be read directly as a "status" sub-resource of the KubeDirectorConfig resource. |
