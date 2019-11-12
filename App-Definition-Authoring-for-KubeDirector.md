@@ -30,45 +30,45 @@ spec:
   label:
     name: Cassandra 3.11
     description: Cassandra 3.11 on centos 7.x
-  distro_id: bluedata/cassandra311
+  distroId: bluedata/cassandra311
   version: '3.1'
-  default_image_repo_tag: docker.io/bluedata/cassandra:3.0
-  config_schema_version: 7
-  default_config_package:
-    package_url: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig-3.1.tgz
+  defaultImageRepoTag: docker.io/bluedata/cassandra:3.0
+  configSchemaVersion: 7
+  defaultConfigPackage:
+    packageURL: https://s3.amazonaws.com/bluek8s/kubedirector/cassandra311/appconfig-3.1.tgz
   services:
   - id: ssh
     label:
       name: SSH
     endpoint:
       port: 22
-      is_dashboard: false
+      isDashboard: false
   - id: cassandra
     label:
       name: cql
     endpoint:
       port: 9042
-      url_scheme: cql
-      is_dashboard: false
+      urlScheme: cql
+      isDashboard: false
   roles:
   - id: seed
     cardinality: 2+
   - id: worker
     cardinality: 0+
   config:
-    selected_roles:
+    selectedRoles:
     - seed
     - worker
-    role_services:
-    - role_id: seed
-      service_ids:
+    roleServices:
+    - roleID: seed
+      serviceIDs:
       - ssh
       - cassandra
-    - role_id: worker
-      service_ids:
+    - roleID: worker
+      serviceIDs:
       - ssh
       - cassandra
-  persist_dirs:
+  defaultPersistDirs:
   - "/data"
   capabilities:
   - SYS_RESOURCE
