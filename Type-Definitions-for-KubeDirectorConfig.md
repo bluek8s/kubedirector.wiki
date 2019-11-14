@@ -10,6 +10,7 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 | **defaultStorageClassName**<br/>string | Name of the storage class to use for a role that requests persistent storage but does not specify a storage class, instead of using the K8s default storage class. Optional. |
 | **defaultServiceType**<br/>string      | Name of the service type to use for a virtual cluster that does not specify a service type. May be "ClusterIP", "NodePort", or "LoadBalancer". Optional: defaults to "LoadBalancer". |
 | **nativeSystemdSupport**<br/>boolean   | Whether the K8s platform natively supports systemd inside virtual cluster members, without additional action required from KubeDirector. This should be set true if K8s is running in a RHEL or CentOS environment (OS version 7.2 or later), but should usually be false for K8s in a typical "cloud" environment. Optional: defaults to false. |
+| **requiredSecretPrefix**<br/>string    | A prefix that must match against a secret's name before a KubeDirectorCluster can mount that secret. Optional: if unspecified, no such check is performed. |
 
 ### KubeDirectorConfigStatus
 | Field                                         | Description   |
