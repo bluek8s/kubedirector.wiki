@@ -23,23 +23,23 @@ The virtual cluster definition and its component types.
 ### PermissionsSpec
 | Field                    | Description   |
 | ------------------------ | ------------- |
-| **fileMode**<br/>string  | String representation of a file mode. |
-| **fileOwner**<br/>string | File owner name, or string representation of owner ID. |
-| **fileGroup**<br/>string | File group name, or string representation of group ID. |
+| **fileMode**<br/>integer | Mode bits to set for the file, usually specified in octal form e.g. 0644. Optional: if omitted, the file will be created with mode bits determined by the umask that applies to the container user within the container environment. |
+| **fileOwner**<br/>string | File owner name, or string representation of owner ID. Optional: if omitted, the file will be created as owned by the container user. |
+| **fileGroup**<br/>string | File group name, or string representation of group ID. Optional: if omitted, the file will be created in the primary group of the container user. |
 
 ### FileInjectionSpec
 | Field                           | Description   |
 | ------------------------------- | ------------- |
 | **srcURL**<br/>string           | URL to download into the container. Must be from a server accessible to the container network. |
 | **destDir**<br/>string          | Absolute path of a directory within the container filesystem where the downloaded file will be placed. Will be created if necessary, acting as the container's user ID. |
-| **permissions**<br/>[PermissionsSpec](#permissionsspec) | Mode, owner, and group for the downloaded file; will be set while acting as the container's user ID. Optional: defaults to 0644 and owned by root:root. |
+| **permissions**<br/>[PermissionsSpec](#permissionsspec) | Mode, owner, and group for the downloaded file; will be set while acting as the container's user ID. Optional: if unspecified, will act as if each individual property in the [PermissionsSpec](#permissionsspec) is unspecified, with the appropriate default behaviors. |
 
 ### SecretSpec
 | Field                       | Description   |
 | --------------------------- | ------------- |
 | **name**<br/>string         | The name of a K8s secret resource within the same namespace as the KubeDirectorCluster. |
 | **mountPath**<br/>string    | The filepath where the secret volume should be mounted within the container's filesystem. |
-| **defaultMode**<br/>integer | Default mode bits to use on any files created within the secret volume. Passed directly to the [SecretVolumeSource]https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#secretvolumesource-v1-core) used to implement the mount. Optional: defaults to 0644. |
+| **defaultMode**<br/>integer | Default mode bits to use on any files created within the secret volume, usually specified in octal form e.g. 0644. Passed directly to the [SecretVolumeSource]https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#secretvolumesource-v1-core) used to implement the mount. Optional: defaults to 0644. |
 | **readOnly**<br/>boolean    | Whether the secret volume should be mounted read-only. Optional: defaults to false. |
 
 ### RoleSpec
