@@ -37,7 +37,7 @@ The virtual cluster definition and its component types.
 ### SecretSpec
 | Field                       | Description   |
 | --------------------------- | ------------- |
-| **name**<br/>string         | The name of a K8s secret resource within the same namespace as the KubeDirectorCluster. |
+| **name**<br/>string         | The name of a K8s secret resource within the same namespace as the KubeDirectorCluster. Note that KubeDirector's configuration may restrict which secret names may be specified here. |
 | **mountPath**<br/>string    | The filepath where the secret volume should be mounted within the container's filesystem. |
 | **defaultMode**<br/>integer | Default mode bits to use on any files created within the secret volume, usually specified in octal form e.g. 0644. Passed directly to the [SecretVolumeSource]https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#secretvolumesource-v1-core) used to implement the mount. Optional: defaults to 0644. |
 | **readOnly**<br/>boolean    | Whether the secret volume should be mounted read-only. Optional: defaults to false. |
