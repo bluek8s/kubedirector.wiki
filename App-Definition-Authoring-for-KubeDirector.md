@@ -69,6 +69,9 @@ spec:
       - ssh
       - cassandra
   defaultPersistDirs:
+  - "/usr"
+  - "/opt"
+  - "/var"
   - "/data"
   capabilities:
   - SYS_RESOURCE
