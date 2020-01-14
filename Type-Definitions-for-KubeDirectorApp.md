@@ -37,7 +37,7 @@ These types define the services that the app can provide, and how those services
 ### Role
 | Field                                 | Description   |
 | ------------------------------------- | ------------- |
-| **id**<br/>string                     | Identifier unique among roles within this app definition. Must be non-empty. |
+| **id**<br/>string                     | Identifier unique among roles within this app definition. Must be non-empty. Pattern: `^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$` |
 | **cardinality**<br/>string            | Describes the allowed number of role members. If specified as an integer, that number is both min and max. If specified as an integer with the `+` symbol appended, that number is the min (with no max). Examples: "1", "0+", "2+" |
 | **imageRepoTag**<br/>string           | The Docker image to be used for role members. Optional: can be left unspecified if the app resource specifies a defaultImageRepoTag. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 | **configPackage**<br/>null or [ConfigPackage](#configpackage) | The app setup package to be used for role members (null indicates "no package"). Optional: if unspecified, the app resource's defaultConfigPackage value will be used. |
