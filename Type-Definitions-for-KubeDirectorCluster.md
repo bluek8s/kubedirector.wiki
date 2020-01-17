@@ -53,7 +53,8 @@ The virtual cluster definition and its component types.
 | **storage**<br/>[PersistentStorageSpec](#persistentstoragespec) | Requirement for persistent shared storage for each role member. Optional. If omitted, the role's members will not use persistent storage. |
 | **fileInjections**<br/>[FileInjectionSpec](#fileinjectionspec) array | A list of URLs to be downloaded into each container of this role at container creation time. Optional: defaults to empty list. |
 | **secret**<br/>[SecretSpec](#secretspec) | A specification for mounting a K8s secret within each container of this role. See the top of this page for further discussion of the use of secrets. Optional: if unspecified, the resource's defaultSecret value will be used if it is specified; or if both this property and defaultSecret are unspecified then no secret will be mounted. |
-| **labels**<br/>string dictionary | Additional user-specified labels that will be attached to any pod created for this role. |
+| **podLabels**<br/>string dictionary | Additional user-specified labels that will be attached to any member pod created for this role. |
+| **serviceLabels**<br/>string dictionary | Additional user-specified labels that will be attached to any member service created for this role. |
 
 ### KubeDirectorClusterSpec
 | Field                                     | Description   |
