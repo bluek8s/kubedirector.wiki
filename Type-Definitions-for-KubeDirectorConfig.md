@@ -1,5 +1,5 @@
 KubeDirector is in "alpha" development and this page documents data structures as per the current state of development. For documentation for a specific KubeDirector release, see:
-* [[KubeDirectorConfig definition for KubeDirector v0.3.1 and v0.3.2|0.3.1-and-0.3.2-Type-Definitions-for-KubeDirectorConfig]]
+* [[KubeDirectorConfig definition for KubeDirector v0.3.1 and v0.3.2|0.3.1-Type-Definitions-for-KubeDirectorConfig]]
 * [[KubeDirectorConfig definition for KubeDirector v0.3.0|0.3.0-Type-Definitions-for-KubeDirectorConfig]]
 * [[KubeDirectorConfig definition for KubeDirector v0.2.0|0.2.0-Type-Definitions-for-KubeDirectorConfig]]
 
