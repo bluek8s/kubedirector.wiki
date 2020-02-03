@@ -96,7 +96,7 @@ Properties marked with &nbsp;&dagger; will not be present in the KubeDirectorApp
 ### KubeDirectorApp
 | Field                                                    | Description   |
 | -------------------------------------------------------- | ------------- |
-| **apiVersion**<br/>string                                | Must be "kubedirector.bluedata.io/v1alpha1". |
+| **apiVersion**<br/>string                                | Must be "kubedirector.hpe.com/v1beta1". |
 | **kind**<br/>string                                      | Must be "KubeDirectorApp". |
 | **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#objectmeta-v1-meta) | Standard object metadata. The name will be used by KubeDirectorCluster to reference this object. |
 | **spec**<br/>[KubeDirectorAppSpec](#kubedirectorappspec) | |
