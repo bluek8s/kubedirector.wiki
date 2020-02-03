@@ -24,7 +24,7 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 ## KubeDirectorConfig
 | Field                                                                | Description   |
 | -------------------------------------------------------------------- | ------------- |
-| **apiVersion**<br/>string                                            | Must be "kubedirector.bluedata.io/v1alpha1". |
+| **apiVersion**<br/>string                                            | Must be "kubedirector.hpe.com/v1beta1". |
 | **kind**<br/>string                                                  | Must be "KubeDirectorConfig". |
 | **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#objectmeta-v1-meta) | The metadata.name property must have the value "kd-global-config". |
 | **spec**<br/>[KubeDirectorConfigSpec](#kubedirectorconfigspec)       | |
