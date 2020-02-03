@@ -98,7 +98,7 @@ Information about the virtual cluster that is available after deployment. Status
 ## KubeDirectorCluster
 | Field                                                                  | Description   |
 | ---------------------------------------------------------------------- | ------------- |
-| **apiVersion**<br/>string                                              | Must be "kubedirector.bluedata.io/v1alpha1". |
+| **apiVersion**<br/>string                                              | Must be "kubedirector.hpe.com/v1beta1". |
 | **kind**<br/>string                                                    | Must be "KubeDirectorCluster". |
 | **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#objectmeta-v1-meta) | |
 | **spec**<br/>[KubeDirectorClusterSpec](#kubedirectorclusterspec)       | |
