@@ -3,7 +3,7 @@ The end user creates a cluster by providing a custom resource (CR) specification
 A CR spec for an instance of the example Cassandra application is shown below. This example specifies 2 "seed" role members and one "worker" role member. 40Gi of persistent shared storage is also requested for each member in each role.
 
 ```yaml
-apiVersion: kubedirector.bluedata.io/v1alpha1
+apiVersion: kubedirector.hpe.com/v1beta1
 kind: KubeDirectorCluster
 metadata:
   name: mycluster
@@ -39,17 +39,17 @@ For more details, see the [[complete spec for KubeDirectorCluster|Type-Definitio
 After the CR has been created, a user can read it (for example by using "kubectl get") to find information about the various resources that make up the application cluster and any changes that the cluster is undergoing. An example of the CR is shown below, at a point where it has finished initial setup and is ready for use.
 
 ```yaml
-apiVersion: kubedirector.bluedata.io/v1alpha1
+apiVersion: kubedirector.hpe.com/v1beta1
 kind: KubeDirectorCluster
 metadata:
   creationTimestamp: 2018-09-24T05:10:19Z
   finalizers:
-  - kubedirector.bluedata.io/cleanup
+  - kubedirector.hpe.com/cleanup
   generation: 2
   name: mycluster
   namespace: default
   resourceVersion: "383082"
-  selfLink: /apis/kubedirector.bluedata.io/v1alpha1/namespaces/default/kubedirectorclusters/mycluster
+  selfLink: /apis/kubedirector.hpe.com/v1beta1/namespaces/default/kubedirectorclusters/mycluster
   uid: 2180ea87-bfb8-11e8-a0ad-42010a8a014d
 spec:
   app: cassandra311
