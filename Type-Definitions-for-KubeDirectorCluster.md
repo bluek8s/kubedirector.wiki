@@ -73,7 +73,7 @@ Information about the virtual cluster that is available after deployment. Status
 ### MemberStatus
 | Field                                                           | Description   |
 | --------------------------------------------------------------- | ------------- |
-| **state**<br/>string                          | Overall state of this role member. May be "create_pending", "creating", "delete_pending", "deleting", "config_error", or "ready". |
+| **state**<br/>string                          | Overall state of this role member. May be "create pending", "creating", "delete pending", "deleting", "config error", or "configured". |
 | **nodeID**<br/>integer                       | A number assigned to members created in this cluster, from a monotonically increasing sequence. Unlike pod names, this ID will *not* be re-used if a role shrinks and then later expands. |
 | **pod**<br/>string                          | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubedirectorclusterstatus)). |
 | **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides access to the service endpoints of this role member. |
