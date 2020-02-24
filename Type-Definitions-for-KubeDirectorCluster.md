@@ -70,10 +70,37 @@ The virtual cluster definition and its component types.
 
 Information about the virtual cluster that is available after deployment. Status is read-only; an operation that attempts to change the status will be rejected.
 
+### RollupStatus
+| Field                                                           | Description   |
+| --------------------------------------------------------------- | ------------- |
+| **membershipChanging**<br/>boolean                              | This is true if members are in the process of being added to or removed from the cluster. Specifically these are members in the "creating" or "create pending" state that have not previously been successfully brought to a configured state (i.e. are not just restarting), or members in the "deleting" or "delete pending" state. |
+| **membersDown**<br/>boolean                                     | This is true if member containers (our "app" container in each pod) are in a terminated or unresponsive state or just plain missing. Members in "deleting" or "create pending" state are not included here. |
+| **membersInitializing**<br/>boolean                             | This is true if members are waiting on persistent storage setup. This may take a while if large quantities of data must be initially copied to a PV. |
+| **membersWaiting**<br/>boolean                                  | This is true if member containers are waiting for some condition (other than persistent storage setup) before they can start running. Investigate the member status and pod resource status/events for details if this persists. May require admin intervention; e.g. a Docker image pull will resolve itself if the image is indeed available in the repo, but lack of resources might not. |
+| **membersRestarting**<br/>boolean                               | This is true if members are in the process of coming back up and possibly getting their app config/setup refreshed. Specifically these are members in the creating or create-pending state that have previously been successfully brought to a configured state. |
+| **configErrors**<br/>boolean                                    | This is true if any members are in the "config error" state. |
+
+### NotifyCmd
+| Field                                                           | Description   |
+| --------------------------------------------------------------- | ------------- |
+| **arguments**<br/>string array                                  | A list of the script arguments for performing a notification for node add or delete. |
+
+### MemberStateDetail
+| Field                                                           | Description   |
+| --------------------------------------------------------------- | ------------- |
+| **configErrorDetail**<br/>string                                | A string that is populated if and only if the member is in "config error" state, and then also persisted after restarting from "config error" state until config is attempted again. Describes the error encountered. |
+| **lastConfigDataGeneration**<br/>integer                        | Populated when the member has configmeta injected (note that for no-setup-package roles this will not happen). Advertises the KD cluster resource generation number for which configmeta was generated and pushed into the member. Updated each time that configmeta is refreshed for this member. |
+| **lastSetupGeneration**<br/>integer                             | Set equal to lastConfigDataGeneration when the member runs a setup script to process that config data. This can be at initial setup time, at reboot time if setup needs to be re-run, or when processing an add/delete notify. |
+| **configuringContainer**<br/>string                             | While going through initial configuration, this is the Docker container ID corresponding to the "app" container inside the member's pod. |
+| **lastConfiguredContainer**<br/>string                          | Copied from configuringContainer at the time that the member successfully reached configured state. Functionally this value is used to detect whether the container has restarted. |
+| **lastKnownContainerState**<br/>string                          | Just FYI for the user/admin. Can be one of:<br/>"running": Container is in the K8s running state, and neither KD nor K8s are having trouble contacting it.<br/>"unresponsive": Container is in the K8s running state. But KD can't execute necessary commands in it, and/or K8s has its Ready condition set false.<br/>"initializing": An init container is running (to set up persistent storage).<br/>"waiting": Container is in the K8s waiting state but an init container is NOT what it is waiting on. The most likely candidate for time spent in this state is a docker image pull.<br/>"terminated": Container is in the K8s terminated state.<br/>"absent": Container does not exist. Not a problem if member state is create pending, but probably bad news otherwise. If this persists while in create pending, it's usually a case of insufficient resources to schedule.<br/>"unknown": Couldn't determine a result based on the rules above. |
+| **pendingNotifyCmds**<br/>[NotifyCmd](#notifycmd) array         | A list of objects describing the add or delete notifies to be sent to a member. In normal operation, elements will stay in this list only momentarily until the notification queue is processed. If elements remain in this list it is a sign that the member cannot successfully receive notifications, and future spec changes to the KD cluster will be blocked. |
+
 ### MemberStatus
 | Field                                                           | Description   |
 | --------------------------------------------------------------- | ------------- |
 | **state**<br/>string                          | Overall state of this role member. May be "create pending", "creating", "delete pending", "deleting", "config error", or "configured". |
+| **stateDetail**<br/>[MemberStateDetail](#memberstatedetail)     | State tracking properties used by reconciliation logic; also useful for other users/clients to help determine the current activities or problems for an individual member.  |
 | **nodeID**<br/>integer                       | A number assigned to members created in this cluster, from a monotonically increasing sequence. Unlike pod names, this ID will *not* be re-used if a role shrinks and then later expands. |
 | **pod**<br/>string                          | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubedirectorclusterstatus)). |
 | **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides access to the service endpoints of this role member. |
@@ -89,8 +116,10 @@ Information about the virtual cluster that is available after deployment. Status
 ### KubeDirectorClusterStatus
 | Field                                         | Description   |
 | --------------------------------------------- | ------------- |
-| **state**<br/>string                          | Overall state of the cluster. May be "creating", "updating", or "ready". |
+| **state**<br/>string                          | Overall state of the cluster. May be "creating", "updating", or "configured". |
+| **memberStateRollup**<br/>[RollupStatus](#rollupstatus) | Summary of interesting status or current operations for the members. If some of these flags are true, the cluster is in a transitional state and/or may need administrative attention. |
 | **generationUID**<br/>string                  | A UID that changes each time the status object changes. Used internally by KubeDirector. |
+| **specGenerationToProcess**<br/>integer       | The generation of this resource (from its metadata) that the operator desires to reflect in the app setup. It's quite possible to make changes to the resource, e.g. by just editing labels, that don't affect this number. This information is not useful for most clients but is used by reconciliation logic. |
 | **clusterService**<br/>string                 | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides the "headless service" for the virtual cluster. The DNS subdomain for the virtual cluster will be: \<cluster_service_name>.\<namespace>.svc.cluster.local |
 | **lastNodeID**<br/>integer                    | The most recent value from the sequence used to assign nodeID values in each [MemberStatus](#MemberStatus). |
 | **roles**<br/>[RoleStatus](#rolestatus) array | Current state of the deployed roles. |
