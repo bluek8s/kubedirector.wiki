@@ -101,7 +101,7 @@ Inside a KubeDirectorApp [https://github.com/bluek8s/kubedirector/wiki/v1beta1-T
 
 If a setup package is specified for a role, then KubeDirector will automatically do the following steps inside each container created for a virtual cluster:
 * Create a KubeDirector config file tailored for that container's role and specific identity, derived from the KubeDirectorCluster, the relevant KubeDirectorApp, and runtime state.
-* Fetch the application setup package designated by the KubeDirectorApp resource. Note that the package URL can use the http/https protocol, in which case it must be downloaded from a server that is network-accessible to the container; or, the package URL can use the file protocol, in which case the package must be present on the container image.
+* Fetch the application setup package designated by the KubeDirectorApp resource (see below for a description of possible package source locations).
 * Unpack it.
 * Run a script from the extracted package contents, with arguments that specify an initial configuration. (This script will also be used later to notify when other members are added to or removed from the cluster.)
 
@@ -118,6 +118,10 @@ The startscript will be invoked at three different lifecycle events, with the fo
 | this member created                      | --configure |
 | new members in some role have been added | --addnodes --role <role_id> --fqdns <list_of_added> |
 | members in some role will be deleted     | --delnodes --role <role_id> --fqdns <list_to_be_deleted> |
+
+The "created" event will also be invoked after member reboot in the following two cases:
+* the member does not use persistent storage
+* the previous attempt to configure the member was unsuccessful
 
 It is the responsibility of the startscript to determine whether the current node, in its defined role, has anything that it needs to do in response to these events. The script can query the KubeDirector-created config file to determine its own role and other information that may be necessary to handle to the lifecycle event. Its bottom-line responsibility is to provide the service endpoints advertised by the KubeDirectorApp for its role.
 
