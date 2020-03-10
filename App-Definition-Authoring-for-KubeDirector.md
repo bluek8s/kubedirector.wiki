@@ -85,6 +85,8 @@ For more details, see the [[complete spec for KubeDirectorApp|Type-Definitions-f
 
 A container image for a role contains the application software already installed and ready to start after some final runtime configuration. Images can be shared among roles, but if the roles provide widely divergent services then it is better to use unique per-role images to minimize image size.
 
+Inside a KubeDirectorApp [https://github.com/bluek8s/kubedirector/wiki/v1beta1-Type-Definitions-for-KubeDirectorApp#role](role spec), the imageRepoTag property can be used to specify the image for that role. The top-level defaultImageRepoTag property of the KubeDirectorApp spec can also be used to specify an image for any role that does not include its own imageRepoTag.
+
 Note that each container in the cluster will be an independent network entity, likely running multiple services on their usual ports. Preparing the image will be very similar to installing the application on a bare-metal host.
 
 The images must be hosted on a container image repository, such as Docker Hub or quay.io, that will be accessible to the k8s nodes.
@@ -95,10 +97,13 @@ Images must have the following utilities installed and available in the standard
 
 At runtime, an application will usually need to be configured with information about the identities of the virtual cluster members and other configuration or state. This is accomplished through an app setup package.
 
+Inside a KubeDirectorApp [https://github.com/bluek8s/kubedirector/wiki/v1beta1-Type-Definitions-for-KubeDirectorApp#role](role spec), the configPackage property can be used to specify the setup package (or absence of one) for that role. The top-level defaultConfigPackage property of the KubeDirectorApp spec can also be used to determine this for any role that does not include its own configPackage.
+
 If a setup package is specified for a role, then KubeDirector will automatically do the following steps inside each container created for a virtual cluster:
 * Create a KubeDirector config file tailored for that container's role and specific identity, derived from the KubeDirectorCluster, the relevant KubeDirectorApp, and runtime state.
-* Fetch the application setup package designated by the KubeDirectorApp resource, and unpack it.
-* Run the a script from the setup package, with arguments that specify an initial configuration. (This script will also be used later to notify when other members are added to or removed from the cluster.)
+* Fetch the application setup package designated by the KubeDirectorApp resource. Note that the package URL can use the http/https protocol, in which case it must be downloaded from a server that is network-accessible to the container; or, the package URL can use the file protocol, in which case the package must be present on the container image.
+* Unpack it.
+* Run a script from the extracted package contents, with arguments that specify an initial configuration. (This script will also be used later to notify when other members are added to or removed from the cluster.)
 
 If the virtual cluster is later resized/reconfigured, KubeDirector will update the in-container config files as necessary, and in some cases invoke the startscript again to allow the app configuration to change in response.
 
