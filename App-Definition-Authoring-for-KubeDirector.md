@@ -97,7 +97,7 @@ Images must have the following utilities installed and available in the standard
 
 At runtime, an application will usually need to be configured with information about the identities of the virtual cluster members and other configuration or state. This is accomplished through an app setup package.
 
-Inside a KubeDirectorApp [https://github.com/bluek8s/kubedirector/wiki/v1beta1-Type-Definitions-for-KubeDirectorApp#role](role spec), the configPackage property can be used to specify the setup package (or absence of one) for that role. The top-level defaultConfigPackage property of the KubeDirectorApp spec can also be used to determine this for any role that does not include its own configPackage.
+Inside a KubeDirectorApp [role spec](https://github.com/bluek8s/kubedirector/wiki/v1beta1-Type-Definitions-for-KubeDirectorApp#role), the configPackage property can be used to specify the setup package (or absence of one) for that role. The top-level defaultConfigPackage property of the KubeDirectorApp spec can also be used to determine this for any role that does not include its own configPackage.
 
 If a setup package is specified for a role, then KubeDirector will automatically do the following steps inside each container created for a virtual cluster:
 * Create a KubeDirector config file tailored for that container's role and specific identity, derived from the KubeDirectorCluster, the relevant KubeDirectorApp, and runtime state.
