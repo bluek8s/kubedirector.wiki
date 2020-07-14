@@ -1,9 +1,4 @@
-KubeDirector is in "beta" development and this page documents data structures for version "v1beta1" of its API.
-
-Documentation for earlier "alpha" KubeDirector releases will for now continue to be available at the following pages:
-* [[KubeDirectorConfig definition for KubeDirector v0.3.1 and v0.3.2|0.3.1-Type-Definitions-for-KubeDirectorConfig]]
-* [[KubeDirectorConfig definition for KubeDirector v0.3.0|0.3.0-Type-Definitions-for-KubeDirectorConfig]]
-* [[KubeDirectorConfig definition for KubeDirector v0.2.0|0.2.0-Type-Definitions-for-KubeDirectorConfig]]
+This page documents data structures for version "v1beta1" of the KubeDirector API, for KubeDirector version 0.4.x.
 
 KubeDirectorConfig is a representation of an administrative configuration set for KubeDirector. Currently only a global configuration (affecting all KubeDirector-managed virtual clusters) is supported; that KubeDirectorConfig resource must be named "kd-global-config" and placed in the same namespace as the KubeDirector deployment.
 
