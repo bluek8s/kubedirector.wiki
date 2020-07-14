@@ -1,6 +1,6 @@
-This page documents the v1beta1 KubeDirectorCluster data structure for KubeDirector version 0.4.x.
+This page documents the v1beta1 KubeDirectorCluster data structure.
 
-KubeDirectorCluster is a representation of a virtual cluster; i.e. an instance of an application defined by [[KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
+KubeDirectorCluster is a representation of a virtual cluster; i.e. an instance of an application defined by [[KubeDirectorApp|KubeDirectorApp-Definition]].
 
 Once a KubeDirectorCluster resource is created, the spec.app and spec.appCatalog property values cannot be modified. The spec.serviceType property value, the spec.defaultSecret property value, and/or the spec.roles array can be modified (by PUT or PATCH).
 
