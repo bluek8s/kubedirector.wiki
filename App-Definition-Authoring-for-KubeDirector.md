@@ -79,13 +79,13 @@ spec:
   systemdRequired: true
 ```
 
-For more details, see the [[complete spec for KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
+For more details, see the [[complete spec for KubeDirectorApp|KubeDirectorApp-Definition]].
 
 ## Container Images
 
 A container image for a role contains the application software already installed and ready to start after some final runtime configuration. Images can be shared among roles, but if the roles provide widely divergent services then it is better to use unique per-role images to minimize image size.
 
-Inside a KubeDirectorApp [https://github.com/bluek8s/kubedirector/wiki/v1beta1-Type-Definitions-for-KubeDirectorApp#role](role spec), the imageRepoTag property can be used to specify the image for that role. The top-level defaultImageRepoTag property of the KubeDirectorApp spec can also be used to specify an image for any role that does not include its own imageRepoTag.
+Inside a KubeDirectorApp [https://github.com/bluek8s/kubedirector/wiki/KubeDirectorApp-Definition#role](role spec), the imageRepoTag property can be used to specify the image for that role. The top-level defaultImageRepoTag property of the KubeDirectorApp spec can also be used to specify an image for any role that does not include its own imageRepoTag.
 
 Note that each container in the cluster will be an independent network entity, likely running multiple services on their usual ports. Preparing the image will be very similar to installing the application on a bare-metal host.
 
@@ -97,7 +97,7 @@ Images must have the following utilities installed and available in the standard
 
 At runtime, an application will usually need to be configured with information about the identities of the virtual cluster members and other configuration or state. This is accomplished through an app setup package.
 
-Inside a KubeDirectorApp [role spec](https://github.com/bluek8s/kubedirector/wiki/v1beta1-Type-Definitions-for-KubeDirectorApp#role), the configPackage property can be used to specify the setup package (or absence of one) for that role. The top-level defaultConfigPackage property of the KubeDirectorApp spec can also be used to determine this for any role that does not include its own configPackage.
+Inside a KubeDirectorApp [role spec](https://github.com/bluek8s/kubedirector/wiki/KubeDirectorApp-Definition#role), the configPackage property can be used to specify the setup package (or absence of one) for that role. The top-level defaultConfigPackage property of the KubeDirectorApp spec can also be used to determine this for any role that does not include its own configPackage.
 
 If a setup package is specified for a role, then KubeDirector will automatically do the following steps inside each container created for a virtual cluster:
 * Create a KubeDirector config file tailored for that container's role and specific identity, derived from the KubeDirectorCluster, the relevant KubeDirectorApp, and runtime state.
