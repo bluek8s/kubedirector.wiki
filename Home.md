@@ -33,3 +33,5 @@ A first-time reader should approach those topics in the above order.
 [[Type Definitions for KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]] specifies the KubeDirectorCluster object used for virtual cluster deployment.
 
 [[Type Definitions for KubeDirectorConfig|Type-Definitions-for-KubeDirectorConfig]] specifies the KubeDirectorConfig object used for administrative configuration of KubeDirector.
+
+If you need to reference archived information about alpha versions of KubeDirector resources, you can clone `https://github.com/bluek8s/kubedirector.wiki.git` and check out the `alpha-archive` tag.
