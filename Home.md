@@ -28,10 +28,10 @@ A first-time reader should approach those topics in the above order.
 
 ## KubeDirector Data Formats
 
-[[Type Definitions for KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]] specifies the KubeDirectorApp object used for app definition authoring.
+For the 0.4.x releases:
 
-[[Type Definitions for KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]] specifies the KubeDirectorCluster object used for virtual cluster deployment.
-
-[[Type Definitions for KubeDirectorConfig|Type-Definitions-for-KubeDirectorConfig]] specifies the KubeDirectorConfig object used for administrative configuration of KubeDirector.
+* [[0.4.x KubeDirectorApp Definition|0.4.x-KubeDirectorApp-Definition]] specifies the KubeDirectorApp object used for app definition authoring.
+* [[0.4.x KubeDirectorCluster Definition|0.4.x-KubeDirectorCluster-Definition]] specifies the KubeDirectorCluster object used for virtual cluster deployment.
+* [[0.4.x KubeDirectorConfig Definition|0.4.x-KubeDirectorConfig-Definition]] specifies the KubeDirectorConfig object used for administrative configuration of KubeDirector.
 
 If you need to reference archived information about alpha versions of KubeDirector resources, you can clone `https://github.com/bluek8s/kubedirector.wiki.git` and check out the `alpha-archive` tag.
