@@ -1,4 +1,4 @@
-This page documents the v1beta1 KubeDirectorApp data structure for KubeDirector version 0.4.x.
+This page documents the v1beta1 KubeDirectorApp data structure.
 
 KubeDirectorApp is a definition of an application type, which can then be instantiated into virtual clusters using [[KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]].
 
