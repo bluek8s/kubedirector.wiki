@@ -1,4 +1,4 @@
-This is the v1beta1 KubeDirectorCluster definition. For other versions, see the [[main page|Type-Definitions-for-KubeDirectorCluster]].
+This is the v1beta1 KubeDirectorCluster definition for KubeDirector version 0.4.x. For other versions, see the [[main page|Type-Definitions-for-KubeDirectorCluster]].
 
 KubeDirectorCluster is a representation of a virtual cluster; i.e. an instance of an application defined by [[KubeDirectorApp|Type-Definitions-for-KubeDirectorApp]].
 
