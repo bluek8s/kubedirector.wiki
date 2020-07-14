@@ -1,10 +1,4 @@
-KubeDirector is in "beta" development and this page documents data structures for version "v1beta1" of its API.
-
-Documentation for earlier "alpha" KubeDirector releases will for now continue to be available at the following pages:
-* [[KubeDirectorApp definition for KubeDirector v0.3.1 and v0.3.2|0.3.1-Type-Definitions-for-KubeDirectorApp]]
-* [[KubeDirectorApp definition for KubeDirector v0.3.0|0.3.0-Type-Definitions-for-KubeDirectorApp]]
-* [[KubeDirectorApp definition for KubeDirector v0.2.0|0.2.0-Type-Definitions-for-KubeDirectorApp]]
-* [[KubeDirectorApp definition for KubeDirector v0.1.0|0.1.0-Type-Definitions-for-KubeDirectorApp]]
+This page documents data structures for version "v1beta1" of the KubeDirector API, for KubeDirector version 0.4.x.
 
 KubeDirectorApp is a definition of an application type, which can then be instantiated into virtual clusters using [[KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]].
 
