@@ -1,4 +1,4 @@
-This is the v1beta1 KubeDirectorConfig definition. For other versions, see the [[main page|Type-Definitions-for-KubeDirectorConfig]].
+This is the v1beta1 KubeDirectorConfig definition for KubeDirector version 0.4.x. For other versions, see the [[main page|Type-Definitions-for-KubeDirectorConfig]].
 
 KubeDirectorConfig is a representation of an administrative configuration set for KubeDirector. Currently only a global configuration (affecting all KubeDirector-managed virtual clusters) is supported; that KubeDirectorConfig resource must be named "kd-global-config" and placed in the same namespace as the KubeDirector deployment.
 
