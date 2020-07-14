@@ -1,6 +1,6 @@
 This page documents the v1beta1 KubeDirectorApp data structure.
 
-KubeDirectorApp is a definition of an application type, which can then be instantiated into virtual clusters using [[KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]].
+KubeDirectorApp is a definition of an application type, which can then be instantiated into virtual clusters using [[KubeDirectorCluster|KubeDirectorCluster-Definition]].
 
 Once a KubeDirectorApp resource is created, it can be freely modified or deleted unless a current KubeDirectorCluster resource refers to it. While such a reference exists the KubeDirectorApp resource is immutable.
 
