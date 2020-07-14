@@ -1,4 +1,4 @@
-This is the v1beta1 KubeDirectorApp definition. For other versions, see the [[main page|Type-Definitions-for-KubeDirectorApp]].
+This is the v1beta1 KubeDirectorApp definition for KubeDirector version 0.4.x. For other versions, see the [[main page|Type-Definitions-for-KubeDirectorApp]].
 
 KubeDirectorApp is a definition of an application type, which can then be instantiated into virtual clusters using [[KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]].
 
