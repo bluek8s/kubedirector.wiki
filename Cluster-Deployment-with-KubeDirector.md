@@ -34,7 +34,7 @@ spec:
       size: "40Gi"
 ```
 
-For more details, see the [[complete spec for KubeDirectorCluster|Type-Definitions-for-KubeDirectorCluster]].
+For more details, see the [[complete spec for KubeDirectorCluster|KubeDirectorCluster-Definition]].
 
 After the CR has been created, a user can read it (for example by using "kubectl get") to find information about the various resources that make up the application cluster and any changes that the cluster is undergoing. An example of the CR is shown below, at a point where it has finished initial setup and is ready for use.
 
