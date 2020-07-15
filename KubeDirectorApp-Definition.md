@@ -15,6 +15,8 @@ These fundamental types are the building blocks of the major elements below.
 | **urlScheme**<br/>string    | A well-known description of the protocol used to access the service. For user/client-informational purposes only. Optional. Examples: "https", "spark" |
 | **path**<br/>string         | A path used to access http/https (or similar) service endpoints, if the service is not at the "root" exposed at its port. For user/client-informational purposes only. Optional. |
 | **isDashboard**<br/>boolean | Whether the service port+path is intended to be viewed in a web browser. For user/client-informational purposes only. Optional: defaults to false. |
+| | **properties supported by KD v0.5.0+ below** |
+| **hasAuthToken**<br/>boolean | Whether to generate a UUID for any member exposing this service, for use in simple authentication to this service. The generated UUID will be advertised in the per-member status of the KubeDirectorCluster. Optional: defaults to false. |
 
 ### Label
 | Field                      | Description   |
@@ -40,6 +42,8 @@ These types define the services that the app can provide, and how those services
 | **configPackage**<br/>null or [ConfigPackage](#configpackage) | The app setup package to be used for role members (null indicates "no package"). Optional: if unspecified, the app resource's defaultConfigPackage value will be used. |
 | **persistDirs**<br/>string array      | The list of filesystem directories to be placed on persistent shared storage for role members (if requested). See defaultPersistDirs for more discussion. Optional: can be left unspecified if the app resource specifies a defaultPersistDirs. Pattern per element: `^/.*[^/]$` |
 | **minResources**<br/>resources object | Any required resource amounts for this role, in the same form used to specify limits or requests in [ResourceRequirements](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#resourcerequirements-v1-core). If a minimum value for a kind of resource is specified here, then a KubeDirectorCluster instantiating a virtual cluster for this app must request at least that amount in its relevant role spec. |
+| | **properties supported by KD v0.5.0+ below** |
+| **eventList**<br/>string array        | Specify which KubeDirectorCluster lifecycle events will cause the app setup package's script to be invoked, for members in this role. See defaultEventList for more discussion. May be "configure", "addnodes", or "delnodes", with the possibility of other event types in future releases. Optional: can be left unspecified if the app resource specifies a defaultEventList. |
 
 ### Service
 | Field                                  | Description   |
@@ -88,6 +92,8 @@ Properties marked with &nbsp;&dagger; will not be present in the KubeDirectorApp
 | **config**<br/>[AppConfig](#appconfig)           | The selection of active roles and the associations of services with roles. |
 | **capabilities**<br/>string array                | A list of Docker capabilities that will be added to the container SecurityContext for each deployed role member. Optional. |
 | **systemdRequired**<br/>boolean                  | Whether the app uses systemd to control its services. Optional: defaults to false. |
+| | **properties supported by KD v0.5.0+ below** |
+| **defaultEventList**<br/>string array            | Specify which KD cluster lifecycle events will cause the app setup package's script to be invoked. May be "configure", "addnodes", or "delnodes", with the possibility of other event types in future releases. Specifying the minimal set of relevant events can result in better configuration behavior when cluster members are down, since in some cases attempts to notify those members can be skipped. (For an app with multiple roles, it is likely that this event list will need to be customized per-[role](#role) using the eventList property there.) Optional: can be left unspecified to request all event notifications. |
 
 ### KubeDirectorApp
 | Field                                                    | Description   |
