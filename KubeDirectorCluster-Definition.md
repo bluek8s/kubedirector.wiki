@@ -69,7 +69,7 @@ The virtual cluster definition and its component types.
 | **defaultSecret**<br/>[SecretSpec](#secretspec) | A specification for mounting a K8s secret within a container. If this value is provided, and if a [RoleSpec](#rolespec) does not have its own specification for a secret, then this value will be used to populate the secret property in the role's spec. See the top of this page for further discussion of the use of secrets. Optional. |
 | **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. 
 || | **properties supported by KD v0.5.0+ below** |
-| **connections**<br/>[ConnectionsSpec](#connectionscpec) | Other resources in this namespace to be made available for consumption from within the member. The advertised info about these resources will change as the set of resources and/or their contents change. |
+| **connections**<br/>[ConnectionsSpec](#connectionsspec) | Other resources in this namespace to be made available for consumption from within the member. The advertised info about these resources will change as the set of resources and/or their contents change. |
 
 ## Status
 
