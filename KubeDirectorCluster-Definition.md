@@ -53,6 +53,13 @@ The virtual cluster definition and its component types.
 | **podLabels**<br/>string dictionary | Additional user-specified labels that will be attached to any member pod created for this role. |
 | **serviceLabels**<br/>string dictionary | Additional user-specified labels that will be attached to any member service created for this role. |
 
+### ConnectionsSpec
+| Field                           | Description   |
+| ------------------------------- | ------------- |
+| **clusters**<br/>string array   | A list of KubeDirectorCluster resource names within this namespace, the configurations of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. Examples TBD. |
+| **configmaps**<br/>string array | A list of configmap resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. Examples TBD. |
+| **secrets**<br/>string array | A list of configmap resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. Examples TBD. |
+
 ### KubeDirectorClusterSpec
 | Field                                     | Description   |
 | ----------------------------------------- | ------------- |
@@ -60,7 +67,9 @@ The virtual cluster definition and its component types.
 | **appCatalog**<br/>string                 | May be "local" or "system" to indicate that the KubeDirectorApp CR resides in this namespace or in the namespace of the KubeDirector deployment, respectively. If omitted on KubeDirectorCluster creation, a value for this property will be chosen based on where a KubeDirectorApp with the given name can be found; first the local namespace is checked, then the KubeDirector namespace. |
 | **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "ClusterIP", "NodePort", or "LoadBalancer". Optional: defaults to the service type specified in KubeDirector's configuration, or if not specified there then to "LoadBalancer". |
 | **defaultSecret**<br/>[SecretSpec](#secretspec) | A specification for mounting a K8s secret within a container. If this value is provided, and if a [RoleSpec](#rolespec) does not have its own specification for a secret, then this value will be used to populate the secret property in the role's spec. See the top of this page for further discussion of the use of secrets. Optional. |
-| **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. |
+| **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. 
+|| | **properties supported by KD v0.5.0+ below** |
+| **connections**<br/>[ConnectionsSpec](#connectionscpec) | Other resources in this namespace to be made available for consumption from within the member. The advertised info about these resources will change as the set of resources and/or their contents change. |
 
 ## Status
 
@@ -101,6 +110,8 @@ Information about the virtual cluster that is available after deployment. Status
 | **pod**<br/>string                          | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubedirectorclusterstatus)). |
 | **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides access to the service endpoints of this role member. |
 | **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
+| | **properties supported by KD v0.5.0+ below** |
+| **authToken**<br/>string          | A UUID generated for this member if any of its service endpoints have hasAuthToken set true in the app definition. To be used as a simple method of authenticating to those endpoints. |
 
 ### RoleStatus
 | Field                                               | Description   |
@@ -119,6 +130,8 @@ Information about the virtual cluster that is available after deployment. Status
 | **clusterService**<br/>string                 | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides the "headless service" for the virtual cluster. The DNS subdomain for the virtual cluster will be: \<cluster_service_name>.\<namespace>.svc.cluster.local |
 | **lastNodeID**<br/>integer                    | The most recent value from the sequence used to assign nodeID values in each [MemberStatus](#MemberStatus). |
 | **roles**<br/>[RoleStatus](#rolestatus) array | Current state of the deployed roles. |
+| | **properties supported by KD v0.5.0+ below** |
+| **lastConnectionHash**<br/>string             | A hash that changes each time the connections (if any) change. Used internally by KubeDirector. |
 
 ## KubeDirectorCluster
 | Field                                                                  | Description   |
