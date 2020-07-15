@@ -57,8 +57,8 @@ The virtual cluster definition and its component types.
 | Field                           | Description   |
 | ------------------------------- | ------------- |
 | **clusters**<br/>string array   | A list of KubeDirectorCluster resource names within this namespace, the configurations of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. Examples TBD. |
-| **configmaps**<br/>string array | A list of configmap resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. Examples TBD. |
-| **secrets**<br/>string array | A list of configmap resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. Examples TBD. |
+| **configmaps**<br/>string array | A list of ConfigMap resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. To be consumed as a connection, a ConfigMap must have the "kubedirector.hpe.com/cmType" label, the value of which can be used to further identify or categorize the ConfigMap. Examples TBD. |
+| **secrets**<br/>string array | A list of Secret resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. To be consumed as a connection, a Secret must have the "kubedirector.hpe.com/secretType" label, the value of which can be used to further identify or categorize the Secret. Examples TBD. |
 
 ### KubeDirectorClusterSpec
 | Field                                     | Description   |
