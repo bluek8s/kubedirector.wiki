@@ -67,8 +67,8 @@ The virtual cluster definition and its component types.
 | **appCatalog**<br/>string                 | May be "local" or "system" to indicate that the KubeDirectorApp CR resides in this namespace or in the namespace of the KubeDirector deployment, respectively. If omitted on KubeDirectorCluster creation, a value for this property will be chosen based on where a KubeDirectorApp with the given name can be found; first the local namespace is checked, then the KubeDirector namespace. |
 | **serviceType**<br/>string                | Service type used to expose role member ports for external access. May be "ClusterIP", "NodePort", or "LoadBalancer". Optional: defaults to the service type specified in KubeDirector's configuration, or if not specified there then to "LoadBalancer". |
 | **defaultSecret**<br/>[SecretSpec](#secretspec) | A specification for mounting a K8s secret within a container. If this value is provided, and if a [RoleSpec](#rolespec) does not have its own specification for a secret, then this value will be used to populate the secret property in the role's spec. See the top of this page for further discussion of the use of secrets. Optional. |
-| **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. 
-|| | **properties supported by KD v0.5.0+ below** |
+| **roles**<br/>[RoleSpec](#rolespec) array | Role configurations to deploy. |
+| | **properties supported by KD v0.5.0+ below** |
 | **connections**<br/>[ConnectionsSpec](#connectionsspec) | Other resources in this namespace to be made available for consumption from within the member. The advertised info about these resources will change as the set of resources and/or their contents change. |
 
 ## Status
