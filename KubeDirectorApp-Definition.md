@@ -16,7 +16,7 @@ These fundamental types are the building blocks of the major elements below.
 | **path**<br/>string         | A path used to access http/https (or similar) service endpoints, if the service is not at the "root" exposed at its port. For user/client-informational purposes only. Optional. |
 | **isDashboard**<br/>boolean | Whether the service port+path is intended to be viewed in a web browser. For user/client-informational purposes only. Optional: defaults to false. |
 | | **properties supported by KD v0.5.0+ below** |
-| **hasAuthToken**<br/>boolean | Whether to generate a UUID for any member exposing this service, for use in simple authentication to this service. The generated UUID will be advertised in the per-member status of the KubeDirectorCluster. Optional: defaults to false. |
+| **hasAuthToken**<br/>boolean | Whether to generate a UUID for any member exposing this service, for use in simple authentication to this service. See the description of the authToken property in the KD cluster per-member status, for more info about how the generated token is advertised. Optional: defaults to false. |
 
 ### Label
 | Field                      | Description   |
