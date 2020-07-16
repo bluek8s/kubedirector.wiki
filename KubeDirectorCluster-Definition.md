@@ -111,7 +111,7 @@ Information about the virtual cluster that is available after deployment. Status
 | **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides access to the service endpoints of this role member. |
 | **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
 | | **properties supported by KD v0.5.0+ below** |
-| **authToken**<br/>string          | A UUID generated for this member if any of its service endpoints have hasAuthToken set true in the app definition. To be used as a simple method of authenticating to those endpoints. |
+| **authToken**<br/>string          | A UUID generated for this member if any of its service endpoints have hasAuthToken set true in the app definition. To be used as a simple method of authenticating to those endpoints. This token will also be visible within the app container for this member (through configcli) and visible as the value of the kubedirector.hpe.com/kd-auth-token annotation on the member's Service. |
 
 ### RoleStatus
 | Field                                               | Description   |
