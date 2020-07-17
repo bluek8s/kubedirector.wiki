@@ -6,7 +6,7 @@ Once a KubeDirectorCluster resource is created, the spec.app and spec.appCatalog
 
 [RoleSpec](#rolespec) elements can be added to or removed from spec.roles. Also, an existing element in that array can be modified if it currently has a zero value for its members property.
 
-Note about mounting K8s secrets within role members via KubeDirectorCluster properties: once a secret is mounted, its name will be visible to clients that have permission (in the KubeDirectorCluster's namespace) to see the KubeDirectorCluster object or its component K8s statefulset or pods. If that client has permission to create resources that can mount secrets, that client could then access the secret whose name has been revealed. For secrets that truly need to be kept hidden, this feature has limited utility in its present form; more work is pending to support secrets with encrypted content that will not have this vulnerability.
+Note about making K8s secrets available within role members via KubeDirectorCluster properties: once a secret is mounted or specified as a connection, its name will be visible to clients that have permission (in the KubeDirectorCluster's namespace) to see the KubeDirectorCluster object or (in the case of mounts) its component K8s statefulset or pods. For secrets that need to be kept hidden from such clients, this feature has limited utility in its present form; more work is pending to support secrets with encrypted content that will not have this vulnerability.
 
 ## Spec
 
@@ -58,7 +58,7 @@ The virtual cluster definition and its component types.
 | ------------------------------- | ------------- |
 | **clusters**<br/>string array   | A list of KubeDirectorCluster resource names within this namespace, the configurations of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. Examples TBD. |
 | **configmaps**<br/>string array | A list of ConfigMap resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. To be consumed as a connection, a ConfigMap must have the "kubedirector.hpe.com/cmType" label, the value of which can be used to further identify or categorize the ConfigMap. Examples TBD. |
-| **secrets**<br/>string array | A list of Secret resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. To be consumed as a connection, a Secret must have the "kubedirector.hpe.com/secretType" label, the value of which can be used to further identify or categorize the Secret. Examples TBD. |
+| **secrets**<br/>string array | A list of Secret resource names within this namespace, the metadata and content of which will be made available through the configcli utility and Python bindings within each member of this KD cluster. See the top of this page for further discussion of the use of secrets. To be consumed as a connection, a Secret must have the "kubedirector.hpe.com/secretType" label, the value of which can be used to further identify or categorize the Secret. Examples TBD. |
 
 ### KubeDirectorClusterSpec
 | Field                                     | Description   |
