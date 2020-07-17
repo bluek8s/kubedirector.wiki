@@ -83,7 +83,7 @@ Properties marked with &nbsp;&dagger; will not be present in the KubeDirectorApp
 | **label**<br/>[Label](#label)                    | Description of the app. |
 | **distroID**<br/>string                          | Identifier that will remain constant across multiple versions of the same app. |
 | **version**<br/>string                           | Identifier for this version of the app. Note that this is the version of the KubeDirectorApp form of the app, not necessarily the version of the application software itself. |
-| **configSchemaVersion**<br/>integer              | The setup config API version used by the setup package (if any). Currently must be 7. |
+| **configSchemaVersion**<br/>integer              | **Deprecated.** Previously used for managing the schema for config JSON injected into containers for use by app setup. No longer used. |
 | **defaultImageRepoTag**&nbsp;&dagger;<br/>string | The default Docker image to use when deploying role members. Optional. If omitted, every role must specify its own image. Examples: "my_dockerhub_repo/my_imagename:my_tag" or "quay.io/my_quay_repo/my_imagename:my_tag" |
 | **defaultConfigPackage**&nbsp;&dagger;<br/>null or [ConfigPackage](#configpackage) | The default app setup package to use when deploying role members (null indicates "no package"). Optional: defaults to null. |
 | **defaultPersistDirs**&nbsp;&dagger;<br/>string array | The default list of filesystem directories to be placed on persistent shared storage for role members (if requested). These should be the app-required directories; KubeDirector itself may need to mount other directories as well. Optional. Pattern per element: `^/.*[^/]$` |
