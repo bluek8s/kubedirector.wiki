@@ -60,6 +60,8 @@ The virtual cluster definition and its component types.
 | **secret**<br/>[SecretSpec](#secretspec) | A specification for mounting a K8s secret within each container of this role. See the top of this page for further discussion of the use of secrets. Optional: if unspecified, the resource's defaultSecret value will be used if it is specified; or if both this property and defaultSecret are unspecified then no secret will be mounted. |
 | **podLabels**<br/>string dictionary | Additional user-specified labels that will be attached to any member pod created for this role. |
 | **serviceLabels**<br/>string dictionary | Additional user-specified labels that will be attached to any member service created for this role. |
+| | **properties supported by KD v0.5.3+ below** |
+| **blockStorage**<br/>[BlockStorageSpec](#blockstoragespec) | Requirement for block device storage for each role member. Optional. If omitted, the role's members will not use block device storage. |
 
 ### ConnectionsSpec
 | Field                           | Description   |
@@ -108,6 +110,8 @@ Information about the virtual cluster that is available after deployment. Status
 | **lastConfiguredContainer**<br/>string                          | Copied from configuringContainer at the time that the member successfully reached configured state. Functionally this value is used to detect whether the container has restarted. |
 | **lastKnownContainerState**<br/>string                          | Just FYI for the user/admin. Can be one of:<br/>"running": Container is in the K8s running state, and neither KD nor K8s are having trouble contacting it.<br/>"unresponsive": Container is in the K8s running state. But KD can't execute necessary commands in it, and/or K8s has its Ready condition set false.<br/>"initializing": An init container is running (to set up persistent storage).<br/>"waiting": Container is in the K8s waiting state but an init container is NOT what it is waiting on. The most likely candidate for time spent in this state is a docker image pull.<br/>"terminated": Container is in the K8s terminated state.<br/>"absent": Container does not exist. Not a problem if member state is create pending, but probably bad news otherwise. If this persists while in create pending, it's usually a case of insufficient resources to schedule.<br/>"unknown": Couldn't determine a result based on the rules above. |
 | **pendingNotifyCmds**<br/>[NotifyCmd](#notifycmd) array         | A list of objects describing the add or delete notifies to be sent to a member. In normal operation, elements will stay in this list only momentarily until the notification queue is processed. If elements remain in this list it is a sign that the member cannot successfully receive notifications, and future spec changes to the KD cluster will be blocked. |
+| | **properties supported by KD v0.5.2+ below** |
+| **lastConnectionVersion**<br/>integer                           | Updated when the member has been successfully notified about any change to the cluster connections. |
 
 ### MemberStatus
 | Field                                                           | Description   |
@@ -120,7 +124,8 @@ Information about the virtual cluster that is available after deployment. Status
 | **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
 | | **properties supported by KD v0.5.0+ below** |
 | **authToken**<br/>string          | A UUID generated for this member if any of its service endpoints have hasAuthToken set true in the app definition. To be used as a simple method of authenticating to those endpoints. This token will also be visible within the app container for this member (through configcli) and visible as the value of the kubedirector.hpe.com/kd-auth-token annotation on the member's Service. |
-| **BlockDevicePaths**<br/>[]string          | A slice of the full paths where volume devices are mounted. This field is absent if no volume device is to be mounted. The slice looks like: [ `pathPrefix0`, `pathPrefix1`, ..., `pathPrefixn` ]. This slice will also be visible in the app container for this member through configmeta.json.  |
+| | **properties supported by KD v0.5.3+ below** |
+| **blockDevicePaths**<br/>[]string          | A slice of the full paths where volume devices are mounted. This field is absent if no volume device is to be mounted. The slice looks like: [ `pathPrefix0`, `pathPrefix1`, ..., `pathPrefixn` ]. This slice will also be visible in the app container for this member through configmeta.json.  |
 
 ### RoleStatus
 | Field                                               | Description   |
