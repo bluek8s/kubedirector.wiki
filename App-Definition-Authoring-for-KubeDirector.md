@@ -91,7 +91,7 @@ Note that each container in the cluster will be an independent network entity, l
 
 The images must be hosted on a container image repository, such as Docker Hub or quay.io, that will be accessible to the k8s nodes.
 
-Images must have the following utilities installed and available in the standard executables path for the container user: python2, curl, and tar.
+Images must have the following utilities installed and available in the standard executables path for the container user: bash, python2, curl, and tar.
 
 ## Setup Package
 
