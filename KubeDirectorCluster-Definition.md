@@ -45,7 +45,7 @@ The virtual cluster definition and its component types.
 | --------------------------- | ------------- |
 | **name**<br/>string         | The name of a K8s secret resource within the same namespace as the KubeDirectorCluster. Note that KubeDirector's configuration may restrict which secret names may be specified here. |
 | **mountPath**<br/>string    | The filepath where the secret volume should be mounted within the container's filesystem. |
-| **defaultMode**<br/>integer | Default mode bits to use on any files created within the secret volume, usually specified in octal form e.g. 0644. Passed directly to the [SecretVolumeSource]https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#secretvolumesource-v1-core) used to implement the mount. Optional: defaults to 0644. |
+| **defaultMode**<br/>integer | Default mode bits to use on any files created within the secret volume, usually specified in octal form e.g. 0644. Passed directly to the [SecretVolumeSource](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#secretvolumesource-v1-core) used to implement the mount. Optional: defaults to 0644. |
 | **readOnly**<br/>boolean    | Whether the secret volume should be mounted read-only. Optional: defaults to false. |
 
 ### RoleSpec
@@ -53,8 +53,8 @@ The virtual cluster definition and its component types.
 | --------------------------------------------------------------- | ------------- |
 | **id**<br/>string                                               | Corresponds to a role ID in the KubeDirectorApp associated with this cluster. |
 | **members**<br/>integer                                         | How many role members to deploy. Must be valid according to the declared role cardinality. Optional: defaults to the valid minimum. |
-| **resources**<br/>[ResourceRequirements](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#resourcerequirements-v1-core) | Container resource requirements to be applied to each deployed role member. Currently, "memory" and "cpu" limits must be specified, and an "ephemeral-storage" limit is optional. Optionally "memory", "cpu", and "ephemeral-storage" requests may be specified. Integer-valued limits for "nvidia.com/gpu" and "amd.com/gpu" are also supported; and if a GPU limit value is specified, its request value will implicitly be the same. |
-| **env**<br/>[EnvVar](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#envvar-v1-core) array | Container environment variables to be set for each deployed role member. Only name and value (not valueFrom) properties supported. |
+| **resources**<br/>[ResourceRequirements](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#resourcerequirements-v1-core) | Container resource requirements to be applied to each deployed role member. Currently, "memory" and "cpu" limits must be specified, and an "ephemeral-storage" limit is optional. Optionally "memory", "cpu", and "ephemeral-storage" requests may be specified. Integer-valued limits for "nvidia.com/gpu" and "amd.com/gpu" are also supported; and if a GPU limit value is specified, its request value will implicitly be the same. |
+| **env**<br/>[EnvVar](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#envvar-v1-core) array | Container environment variables to be set for each deployed role member. Only name and value (not valueFrom) properties supported. |
 | **storage**<br/>[PersistentStorageSpec](#persistentstoragespec) | Requirement for persistent shared storage for each role member. Optional. If omitted, the role's members will not use persistent storage. |
 | **fileInjections**<br/>[FileInjectionSpec](#fileinjectionspec) array | A list of URLs to be downloaded into each container of this role at container creation time. Optional: defaults to empty list. |
 | **secret**<br/>[SecretSpec](#secretspec) | A specification for mounting a K8s secret within each container of this role. See the top of this page for further discussion of the use of secrets. Optional: if unspecified, the resource's defaultSecret value will be used if it is specified; or if both this property and defaultSecret are unspecified then no secret will be mounted. |
@@ -119,9 +119,9 @@ Information about the virtual cluster that is available after deployment. Status
 | **state**<br/>string                          | Overall state of this role member. May be "create pending", "creating", "delete pending", "deleting", "config error", or "configured". |
 | **stateDetail**<br/>[MemberStateDetail](#memberstatedetail)     | State tracking properties used by reconciliation logic; also useful for other users/clients to help determine the current activities or problems for an individual member.  |
 | **nodeID**<br/>integer                       | A number assigned to members created in this cluster, from a monotonically increasing sequence. Unlike pod names, this ID will *not* be re-used if a role shrinks and then later expands. |
-| **pod**<br/>string                          | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubedirectorclusterstatus)). |
-| **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides access to the service endpoints of this role member. |
-| **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
+| **pod**<br/>string                          | The name of the [Pod](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#pod-v1-core) object that provides the container(s) for this role member. The FQDN for the role member is formed from the pod name and the virtual cluster's DNS subdomain (cf. [KubeDirectorClusterStatus](#kubedirectorclusterstatus)). |
+| **service**<br/>string                | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#service-v1-core) object that provides access to the service endpoints of this role member. |
+| **pvc**<br/>string                | The name of the [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#persistentvolumeclaim-v1-core) object, if any, used for persistent shared storage of some of this role member's filesystem directories. |
 | | **properties supported by KD v0.5.0+ below** |
 | **authToken**<br/>string          | A UUID generated for this member if any of its service endpoints have hasAuthToken set true in the app definition. To be used as a simple method of authenticating to those endpoints. This token will also be visible within the app container for this member (through configcli) and visible as the value of the kubedirector.hpe.com/kd-auth-token annotation on the member's Service. |
 | | **properties supported by KD v0.5.3+ below** |
@@ -131,7 +131,7 @@ Information about the virtual cluster that is available after deployment. Status
 | Field                                               | Description   |
 | --------------------------------------------------- | ------------- |
 | **id**<br/>string                                 | Identifies a role in this cluster that has a nonzero members count specified. |
-| **statefulSet**<br/>string                         | The name of the [StatefulSet](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#statefulset-v1-apps) object that provides the pods for this role. |
+| **statefulSet**<br/>string                         | The name of the [StatefulSet](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#statefulset-v1-apps) object that provides the pods for this role. |
 | **members**<br/>[MemberStatus](#memberstatus) array | Current state of the role members. |
 
 ### KubeDirectorClusterStatus
@@ -141,7 +141,7 @@ Information about the virtual cluster that is available after deployment. Status
 | **memberStateRollup**<br/>[RollupStatus](#rollupstatus) | Summary of interesting status or current operations for the members. If some of these flags are true, the cluster is in a transitional state and/or may need administrative attention. |
 | **generationUID**<br/>string                  | A UID that changes each time the status object changes. Used internally by KubeDirector. |
 | **specGenerationToProcess**<br/>integer       | The generation of this resource (from its metadata) that the operator desires to reflect in the app setup. It's quite possible to make changes to the resource, e.g. by just editing labels, that don't affect this number. This information is not useful for most clients but is used by reconciliation logic. |
-| **clusterService**<br/>string                 | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#service-v1-core) object that provides the "headless service" for the virtual cluster. The DNS subdomain for the virtual cluster will be: \<cluster_service_name>.\<namespace>.svc.cluster.local |
+| **clusterService**<br/>string                 | The name of the [Service](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#service-v1-core) object that provides the "headless service" for the virtual cluster. The DNS subdomain for the virtual cluster will be: \<cluster_service_name>.\<namespace>.svc.cluster.local |
 | **lastNodeID**<br/>integer                    | The most recent value from the sequence used to assign nodeID values in each [MemberStatus](#MemberStatus). |
 | **roles**<br/>[RoleStatus](#rolestatus) array | Current state of the deployed roles. |
 | | **properties supported by KD v0.5.0+ below** |
@@ -152,6 +152,6 @@ Information about the virtual cluster that is available after deployment. Status
 | ---------------------------------------------------------------------- | ------------- |
 | **apiVersion**<br/>string                                              | Must be "kubedirector.hpe.com/v1beta1". |
 | **kind**<br/>string                                                    | Must be "KubeDirectorCluster". |
-| **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#objectmeta-v1-meta) | |
+| **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#objectmeta-v1-meta) | |
 | **spec**<br/>[KubeDirectorClusterSpec](#kubedirectorclusterspec)       | |
 | **status**<br/>[KubeDirectorClusterStatus](#kubedirectorclusterstatus) | Read-only. Do not specify status when creating or updating the resource. Can be read directly as a "status" sub-resource of the KubeDirectorCluster resource. |
