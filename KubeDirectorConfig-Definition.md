@@ -23,6 +23,6 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 | -------------------------------------------------------------------- | ------------- |
 | **apiVersion**<br/>string                                            | Must be "kubedirector.hpe.com/v1beta1". |
 | **kind**<br/>string                                                  | Must be "KubeDirectorConfig". |
-| **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.15/#objectmeta-v1-meta) | The metadata.name property must have the value "kd-global-config". |
+| **metadata**<br/>[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#objectmeta-v1-meta) | The metadata.name property must have the value "kd-global-config". |
 | **spec**<br/>[KubeDirectorConfigSpec](#kubedirectorconfigspec)       | |
 | **status**<br/>[KubeDirectorConfigStatus](#kubedirectorconfigstatus) | Read-only. Do not specify status when creating or updating the resource. Can be read directly as a "status" sub-resource of the KubeDirectorConfig resource. |
