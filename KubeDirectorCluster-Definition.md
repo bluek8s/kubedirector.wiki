@@ -62,7 +62,7 @@ The virtual cluster definition and its component types.
 | **serviceLabels**<br/>string dictionary | Additional user-specified labels that will be attached to any member service created for this role. |
 | | **properties supported by KD v0.5.3+ below** |
 | **blockStorage**<br/>[BlockStorageSpec](#blockstoragespec) | Requirement for block device storage for each role member. Optional. If omitted, the role's members will not use block device storage. |
-| | **properties supported only by KD master-branch development builds below** |
+| | **properties supported by KD v0.6.0+ below** |
 | **affinity**<br/>[Affinity](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#affinity-v1-core) array | Optional affinity spec to be applied to each member pod in the role. |
 
 ### ConnectionsSpec
