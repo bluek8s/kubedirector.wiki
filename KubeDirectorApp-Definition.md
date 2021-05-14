@@ -29,6 +29,12 @@ These fundamental types are the building blocks of the major elements below.
 | ------------------------- | ------------- |
 | **packageURL**<br/>string | An app setup package to be downloaded from an http(s) service that is accessible to the k8s container network, or taken from a filepath in the container image's filesystem. Pattern: `^(file\|https?)://.+\.tgz$` |
 
+### ContainerSpec
+| Field                      | Description   |
+| -------------------------- | ------------- |
+| **stdin**<br/>boolean      | Corresponds to setting stdin in the [Container](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#container-v1-core) for a role member. |
+| **tty**<br/>boolean        | Corresponds to setting tty in the [Container](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#container-v1-core) for a role member. Note that setting tty true also requires setting stdin true. |
+
 ## Role, Service, and Role/Service Association
 
 These types define the services that the app can provide, and how those services can be deployed in different groupings among the members of a virtual cluster. They are brought together in an app configuration.
@@ -44,6 +50,8 @@ These types define the services that the app can provide, and how those services
 | **minResources**<br/>resources object | Any required resource amounts for this role, in the same form used to specify limits or requests in [ResourceRequirements](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#resourcerequirements-v1-core). If a minimum value for a kind of resource is specified here, then a KubeDirectorCluster instantiating a virtual cluster for this app must request at least that amount in its relevant role spec. |
 | | **properties supported by KD v0.5.0+ below** |
 | **eventList**<br/>string array        | Specify which KubeDirectorCluster lifecycle events will cause the app setup package's script to be invoked, for members in this role. See defaultEventList for more discussion. May be "configure", "addnodes", or "delnodes", with the possibility of other event types in future releases. Optional: can be left unspecified if the app resource specifies a defaultEventList. |
+| | **properties supported by KD v0.6.0+ below** |
+| **containerSpec**<br/>[ContainerSpec](#containerspec) | Miscellaneous properties to set for role member containers. Optional. |
 
 ### Service
 | Field                                  | Description   |
