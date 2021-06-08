@@ -102,6 +102,8 @@ Properties marked with &nbsp;&dagger; will not be present in the KubeDirectorApp
 | **systemdRequired**<br/>boolean                  | Whether the app uses systemd to control its services. Optional: defaults to false. |
 | | **properties supported by KD v0.5.0+ below** |
 | **defaultEventList**<br/>string array            | Specify which KD cluster lifecycle events will cause the app setup package's script to be invoked. May be "configure", "addnodes", or "delnodes", with the possibility of other event types in future releases. Specifying the minimal set of relevant events can result in better configuration behavior when cluster members are down, since in some cases attempts to notify those members can be skipped. (For an app with multiple roles, it is likely that this event list will need to be customized per-[role](#role) using the eventList property there.) Optional: can be left unspecified to request all event notifications. |
+| | **properties supported by KD v0.5.2+ below** |
+| **logoURL**<br/>string                           | URL of an image that can be used to represent this app in a listing or catalog. (Note that if the protocol is "file", it is up to the consumer/client to determine the relevant filesystem, so that protocol is only useful in tightly-integrated systems.) Optional. Pattern: `^(file\|https\|http?)://.+\.(jpeg\|png)$` |
 
 ### KubeDirectorApp
 | Field                                                    | Description   |
