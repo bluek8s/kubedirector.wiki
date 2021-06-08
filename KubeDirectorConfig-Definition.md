@@ -11,6 +11,8 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 | **nativeSystemdSupport**<br/>boolean   | Whether the K8s platform natively supports systemd inside virtual cluster members, without additional action required from KubeDirector. This should be set true if K8s is running in a RHEL or CentOS environment (OS version 7.2 or later), but should usually be false for K8s in a typical "cloud" environment. Optional: defaults to false. |
 | **requiredSecretPrefix**<br/>string    | A prefix that must match against a secret's name before a KubeDirectorCluster can mount that secret. Optional: if unspecified, no such check is performed. |
 | **clusterSvcDomainBase**<br/>string    | The domain suffix (including the initial dot character) that is used for composing DNS names in this K8s installation. Used when informing config package scripts about member FQDNs. Optional: if unspecified, defaults to ".svc.cluster.local". |
+| | **properties supported by KD v0.5.2+ below** |
+| **defaultNamingScheme**<br/>string     | Naming scheme used for the K8s resources created to implement a virtual cluster, if that KubeDirectorCluster does not specify a naming scheme. (See the [KubeDirectorCluster docs](KubeDirectorCluster-Definition#kubedirectorclusterspec) for more details.) May be "UID" or "CrNameRole". Optional: if unspecified, defaults to "UID". |
 
 ### KubeDirectorConfigStatus
 | Field                                         | Description   |
