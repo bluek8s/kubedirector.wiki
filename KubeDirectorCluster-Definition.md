@@ -83,7 +83,7 @@ The virtual cluster definition and its component types.
 | | **properties supported by KD v0.5.0+ below** |
 | **connections**<br/>[ConnectionsSpec](#connectionsspec) | Other resources in this namespace to be made available for consumption from within the member. The advertised info about these resources will change as the set of resources and/or their contents change. |
 | | **properties supported by KD v0.5.2+ below** |
-| **namingScheme**<br/>string               | Naming scheme used for the K8s resources created to implement this virtual cluster. May be "UID" or "CrNameRole". The former scheme uses randomly generated UIDs, while the latter scheme generates names based on the cluster CR name and role name (if applicable) that the resource helps to implement. (The name-components in the latter case may be modified and/or shortened to adhere to various resource-naming rules.) Optional: defaults to the scheme specified in KubeDirector's configuration, or if not specified there then to "UID". |
+| **namingScheme**<br/>string               | Naming scheme used for the K8s resources created to implement this virtual cluster. May be "UID" or "CrNameRole". The former scheme uses randomly generated UIDs, while the latter scheme generates names based on the KubeDirectorCluster CR name and role name (if applicable) that the resource helps to implement. (The name-components in the latter case may be modified and/or shortened to adhere to various resource-naming rules.) Optional: defaults to the scheme specified in KubeDirector's configuration, or if not specified there then to "UID". |
 
 ## Status
 
