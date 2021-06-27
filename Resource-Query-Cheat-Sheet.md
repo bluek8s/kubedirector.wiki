@@ -96,7 +96,8 @@ If you want to find resources that are being used to implement a particular kdcl
 
 You can further limit your query to show only the resources involved in the role `<role-id>`:
 
-    kubectl get <resource-type> --selector='kubedirector.hpe.com/kdcluster=<kdcluster-name>,kubedirector.hpe.com/role=<role-id>'
+    kubectl get <resource-type> \
+        --selector='kubedirector.hpe.com/kdcluster=<kdcluster-name>,kubedirector.hpe.com/role=<role-id>'
 
 If for some reason you'd rather find resources in any kdcluster that is an instance of the kdapp named `<kdapp-name>`, that's possible too:
 
