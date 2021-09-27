@@ -13,6 +13,12 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 | **clusterSvcDomainBase**<br/>string    | The domain suffix (including the initial dot character) that is used for composing DNS names in this K8s installation. Used when informing config package scripts about member FQDNs. Optional: if unspecified, defaults to ".svc.cluster.local". |
 | | **properties supported by KD v0.5.2+ below** |
 | **defaultNamingScheme**<br/>string     | Naming scheme used for the K8s resources created to implement a virtual cluster, if that KubeDirectorCluster does not specify a naming scheme. (See the [KubeDirectorCluster docs](KubeDirectorCluster-Definition#kubedirectorclusterspec) for more details.) May be "UID" or "CrNameRole". Optional: if unspecified, defaults to "UID". |
+| | **properties supported only on master-branch (unstable) build below** |
+| **masterEncryptionKey**<br/>string     | Hex-encoded representation of a 16-byte, 24-byte, or 32-byte key used to encrypt "secret keys" values in [KubeDirectorCluster specs](KubeDirectorCluster-Definition#kubedirectorclusterspec) (using AES-GCM). See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. Cannot be modified while any KubeDirectorCluster resources exist. Optional: if unspecified, defaults to a 32-byte (64 characters when hex-encoded) key. |
+| **podLabels**<br/>string dictionary | Additional labels that will be attached to any member pod created for any KubeDirectorCluster. |
+| **podAnnotations**<br/>string dictionary | Additional annotations that will be attached to any member pod created for any KubeDirectorCluster. |
+| **serviceLabels**<br/>string dictionary | Additional labels that will be attached to any member service created for any KubeDirectorCluster. |
+| **serviceAnnotations**<br/>string dictionary | Additional annotations that will be attached to any member service created for any KubeDirectorCluster. |
 
 ### KubeDirectorConfigStatus
 | Field                                         | Description   |
