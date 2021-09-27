@@ -48,6 +48,13 @@ The virtual cluster definition and its component types.
 | **defaultMode**<br/>integer | Default mode bits to use on any files created within the secret volume, usually specified in octal form e.g. 0644. Passed directly to the [SecretVolumeSource](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#secretvolumesource-v1-core) used to implement the mount. Optional: defaults to 0644. |
 | **readOnly**<br/>boolean    | Whether the secret volume should be mounted read-only. Optional: defaults to false. |
 
+### SecretKeySpec
+| Field                       | Description   |
+| --------------------------- | ------------- |
+| **name**<br/>string         | An application-specific identifier for the information contained in the "value" property. |
+| **value**<br/>string        | Information to be passed securely to application scripts running within the container. This property is write-only, i.e. it is client-specified but then is never visible through the K8s API. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. |
+| **encryptedValue**<br/>string | An AES-GCM encryption of the information in the "value" string. Purely for use by KubeDirector; neither client nor application needs to explicitly decrypt this value. This property is read-only, i.e. it may not be modified by the client. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. |
+
 ### RoleSpec
 | Field                                                           | Description   |
 | --------------------------------------------------------------- | ------------- |
@@ -64,6 +71,11 @@ The virtual cluster definition and its component types.
 | **blockStorage**<br/>[BlockStorageSpec](#blockstoragespec) | Requirement for block device storage for each role member. Optional. If omitted, the role's members will not use block device storage. |
 | | **properties supported by KD v0.6.0+ below** |
 | **affinity**<br/>[Affinity](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#affinity-v1-core) array | Optional affinity spec to be applied to each member pod in the role. |
+| | **properties supported only on master-branch (unstable) build below** |
+| **podAnnotations**<br/>string dictionary | Additional user-specified annotations that will be attached to any member pod created for this role. |
+| **serviceAnnotations**<br/>string dictionary | Additional user-specified annotations that will be attached to any member service created for this role. |
+| **secretKeys**<br/>[SecretKeySpec](#fileinjectionspec) array | A list of pieces of information to securely pass into each container in this role. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. Optional: defaults to empty list. |
+| **serviceAccountName**<br/>string | The name of a [ServiceAccount](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#serviceaccount-v1-core) resource within this namespace to mount into each container in this role, for use by K8s-aware applications. The client creating this KubeDirectorCluster must have the necessary privileges to read the identified ServiceAccount. Optional. |
 
 ### ConnectionsSpec
 | Field                           | Description   |
