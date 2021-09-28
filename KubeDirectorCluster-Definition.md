@@ -6,7 +6,7 @@ Once a KubeDirectorCluster resource is created, the spec.app and spec.appCatalog
 
 [RoleSpec](#rolespec) elements can be added to or removed from spec.roles. Also, an existing element in that array can be modified if it currently has a zero value for its members property.
 
-Note about making K8s secrets available within role members via KubeDirectorCluster properties: once a secret is mounted or specified as a connection, its name will be visible to clients that have permission (in the KubeDirectorCluster's namespace) to see the KubeDirectorCluster object or (in the case of mounts) its component K8s statefulset or pods. For secrets that need to be kept hidden from such clients, this feature has limited utility in its present form; more work is pending to support secrets with encrypted content that will not have this vulnerability.
+Note about making K8s Secret resources available within role members via KubeDirectorCluster properties: once a Secret is mounted or specified as a connection, its name will be visible to clients that have permission (in the KubeDirectorCluster's namespace) to see the KubeDirectorCluster object or (in the case of mounts) its component K8s statefulset or pods. For Secrets that need to be kept secure from such clients, consider encrypting the contents of the Secret and passing the decryption key to the application using the ["secret keys"](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) feature.
 
 ## Spec
 
@@ -52,7 +52,7 @@ The virtual cluster definition and its component types.
 | Field                       | Description   |
 | --------------------------- | ------------- |
 | **name**<br/>string         | An application-specific identifier for the information contained in the "value" property. |
-| **value**<br/>string        | Information to be passed securely to application scripts running within the container. This property is write-only, i.e. it is client-specified but then is never visible through the K8s API. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. |
+| **value**<br/>string        | Information to be passed securely to application scripts running within the container. This property is write-only, i.e. it is client-specified but then is never visible through the K8s API. See the c doc for more details. |
 | **encryptedValue**<br/>string | An AES-GCM encryption of the information in the "value" string. Purely for use by KubeDirector; neither client nor application needs to explicitly decrypt this value. This property is read-only, i.e. it may not be modified by the client. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. |
 
 ### RoleSpec
