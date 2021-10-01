@@ -150,6 +150,14 @@ Information about the virtual cluster that is available after deployment. Status
 | **statefulSet**<br/>string                         | The name of the [StatefulSet](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#statefulset-v1-apps) object that provides the pods for this role. |
 | **members**<br/>[MemberStatus](#memberstatus) array | Current state of the role members. |
 
+### RestoreProgress
+| Field                                | Description   |
+| ------------------------------------ | ------------- |
+| **awaitingApp**<br/>boolean          | Whether the KubeDirectorApp used by this KubeDirectorCluster is still absent.      |
+| **awaitingStatus**<br/>boolean       | Whether the KubeDirectorStatusBackup for this KubeDirectorCluster is still absent. See the [backup-and-restore.md](https://github.com/bluek8s/kubedirector/blob/master/doc/backup-and-restore.md) doc for more details about status backup, which is enabled by setting "backupClusterStatus" to true in the KubeDirectorConfig. |
+| **awaitingResources**<br/>boolean    | Whether the component StatefulSet and Service resources for this KubeDirectorCluster are still absent. Resources identified in the [ConnectionsSpec](#connectionsspec) are also covered by this indicator if "allowRestoreWithoutConnections" is false in the KubeDirectorConfig. |
+| **error**<br/>string                 | Contains any error message generated if automatic resumption of reconciliation (once all the above flags are false) does not succeed. Empty otherwise. |
+
 ### KubeDirectorClusterStatus
 | Field                                         | Description   |
 | --------------------------------------------- | ------------- |
@@ -162,6 +170,8 @@ Information about the virtual cluster that is available after deployment. Status
 | **roles**<br/>[RoleStatus](#rolestatus) array | Current state of the deployed roles. |
 | | **properties supported by KD v0.5.0+ below** |
 | **lastConnectionHash**<br/>string             | A hash that changes each time the connections (if any) change. Used internally by KubeDirector. |
+| | **properties supported only on master-branch (unstable) build below** |
+| **restoreProgress**<br/>[RestoreProgress](#restoreprogress) | Present only if this KubeDirectorCluster is being restored from a backup; contains flags that indicate which components are yet to be restored. See the [backup-and-restore.md](https://github.com/bluek8s/kubedirector/blob/master/doc/backup-and-restore.md) doc for more details. Optional. |
 
 ## KubeDirectorCluster
 | Field                                                                  | Description   |
