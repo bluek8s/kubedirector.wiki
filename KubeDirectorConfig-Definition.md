@@ -19,6 +19,8 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 | **podAnnotations**<br/>string dictionary | Additional annotations that will be attached to any member pod created for any KubeDirectorCluster. |
 | **serviceLabels**<br/>string dictionary | Additional labels that will be attached to any member service created for any KubeDirectorCluster. |
 | **serviceAnnotations**<br/>string dictionary | Additional annotations that will be attached to any member service created for any KubeDirectorCluster. |
+| **backupClusterStatus**<br/>boolean   | Whether to enable backup and restore of KubeDirectorClusters by turning on "status backup". See the [backup-and-restore.md](https://github.com/bluek8s/kubedirector/blob/master/doc/backup-and-restore.md) doc for more details. Optional: defaults to false. |
+| **allowRestoreWithoutConnections**<br/>boolean   | Whether, in a restore-from-backup situation, to allow automatic resumption of a KubeDirectorCluster's reconciliation even if some of its "connected" resources are missing. See the [backup-and-restore.md](https://github.com/bluek8s/kubedirector/blob/master/doc/backup-and-restore.md) doc for more details. Optional: defaults to false. |
 
 ### KubeDirectorConfigStatus
 | Field                                         | Description   |
