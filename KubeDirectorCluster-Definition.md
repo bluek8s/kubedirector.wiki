@@ -71,7 +71,7 @@ The virtual cluster definition and its component types.
 | **blockStorage**<br/>[BlockStorageSpec](#blockstoragespec) | Requirement for block device storage for each role member. Optional. If omitted, the role's members will not use block device storage. |
 | | **properties supported by KD v0.6.0+ below** |
 | **affinity**<br/>[Affinity](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#affinity-v1-core) array | Optional affinity spec to be applied to each member pod in the role. |
-| | **properties supported only on master-branch (unstable) build below** |
+| | **properties supported by KD v0.7.0+ below** |
 | **podAnnotations**<br/>string dictionary | Additional user-specified annotations that will be attached to any member pod created for this role. |
 | **serviceAnnotations**<br/>string dictionary | Additional user-specified annotations that will be attached to any member service created for this role. |
 | **secretKeys**<br/>[SecretKeySpec](#fileinjectionspec) array | A list of pieces of information to securely pass into each container in this role. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. Optional: defaults to empty list. |
@@ -170,7 +170,7 @@ Information about the virtual cluster that is available after deployment. Status
 | **roles**<br/>[RoleStatus](#rolestatus) array | Current state of the deployed roles. |
 | | **properties supported by KD v0.5.0+ below** |
 | **lastConnectionHash**<br/>string             | A hash that changes each time the connections (if any) change. Used internally by KubeDirector. |
-| | **properties supported only on master-branch (unstable) build below** |
+| | **properties supported by KD v0.7.0+ below** |
 | **restoreProgress**<br/>[RestoreProgress](#restoreprogress) | Present only if this KubeDirectorCluster is being restored from a backup; contains flags that indicate which components are yet to be restored. See the [backup-and-restore.md](https://github.com/bluek8s/kubedirector/blob/master/doc/backup-and-restore.md) doc for more details. Optional. |
 
 ## KubeDirectorCluster
