@@ -35,6 +35,12 @@ These fundamental types are the building blocks of the major elements below.
 | **stdin**<br/>boolean      | Corresponds to setting stdin in the [Container](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#container-v1-core) for a role member. |
 | **tty**<br/>boolean        | Corresponds to setting tty in the [Container](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#container-v1-core) for a role member. Note that setting tty true also requires setting stdin true. |
 
+### MinPersistentStorageSpec
+| Field                           | Description   |
+| ------------------------------- | ------------- |
+| **size**<br/>string             | Minimum valid size of the requested persistent storage volume to request. Value can be expressed in the same "quantity" format as CPU or memory resources. Examples: "40Gi", "1T" |
+| **ephemeralModeSupported**<br/>boolean | Whether it is allowed to omit persistent storage altogether. Note that regardless of this value, if a persistent storage volume *is* requested then the minimum size will be enforced. Optional: defaults to false. |
+
 ## Role, Service, and Role/Service Association
 
 These types define the services that the app can provide, and how those services can be deployed in different groupings among the members of a virtual cluster. They are brought together in an app configuration.
@@ -52,6 +58,8 @@ These types define the services that the app can provide, and how those services
 | **eventList**<br/>string array        | Specify which KubeDirectorCluster lifecycle events will cause the app setup package's script to be invoked, for members in this role. See defaultEventList for more discussion. May be "configure", "addnodes", or "delnodes", with the possibility of other event types in future releases. Optional: can be left unspecified if the app resource specifies a defaultEventList. |
 | | **properties supported by KD v0.6.0+ below** |
 | **containerSpec**<br/>[ContainerSpec](#containerspec) | Miscellaneous properties to set for role member containers. Optional. |
+| | **properties supported only on KD master branch builds below** |
+| **minStorage**<br/>[MinPersistentStorageSpec](#minpersistentstoragespec) | Minimum size required for the persistent shared storage volume for each role member. Optional. If omitted, the role's members will not require persistent storage and may be given a volume of any size (or no volume at all). |
 
 ### Service
 | Field                                  | Description   |
