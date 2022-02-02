@@ -28,6 +28,9 @@ These fundamental types are the building blocks of the major elements below.
 | Field                     | Description   |
 | ------------------------- | ------------- |
 | **packageURL**<br/>string | An app setup package to be downloaded from an http(s) service that is accessible to the k8s container network, or taken from a filepath in the container image's filesystem. Pattern: `^(file\|https?)://.+\.tgz$` |
+| | **properties supported only on KD master branch builds below** |
+| **useNewSetupLayout**<br/>boolean | Whether this setup package will function correctly when using the "new layout" for setup packages and persistent storage directories. Although this is false by default for compatibility, it is recommended to set this to true if possible, especially for new app development. See the [app-filesystem-layout.md](https://github.com/bluek8s/kubedirector/blob/master/doc/app-filesystem-layout.md) doc for more details. Optional: defaults to false. |
+
 
 ### ContainerSpec
 | Field                      | Description   |
