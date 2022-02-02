@@ -28,7 +28,7 @@ These fundamental types are the building blocks of the major elements below.
 | Field                     | Description   |
 | ------------------------- | ------------- |
 | **packageURL**<br/>string | An app setup package to be downloaded from an http(s) service that is accessible to the k8s container network, or taken from a filepath in the container image's filesystem. Pattern: `^(file\|https?)://.+\.tgz$` |
-| | **properties supported only on KD master branch builds below** |
+| | **properties supported by KD v0.8.0+ below** |
 | **useNewSetupLayout**<br/>boolean | Whether this setup package will function correctly when using the "new layout" for setup packages and persistent storage directories. Although this is false by default for compatibility, it is recommended to set this to true if possible, especially for new app development. See the [app-filesystem-layout.md](https://github.com/bluek8s/kubedirector/blob/master/doc/app-filesystem-layout.md) doc for more details. Optional: defaults to false. |
 
 
@@ -61,7 +61,7 @@ These types define the services that the app can provide, and how those services
 | **eventList**<br/>string array        | Specify which KubeDirectorCluster lifecycle events will cause the app setup package's script to be invoked, for members in this role. See defaultEventList for more discussion. May be "configure", "addnodes", or "delnodes", with the possibility of other event types in future releases. Optional: can be left unspecified if the app resource specifies a defaultEventList. |
 | | **properties supported by KD v0.6.0+ below** |
 | **containerSpec**<br/>[ContainerSpec](#containerspec) | Miscellaneous properties to set for role member containers. Optional. |
-| | **properties supported only on KD master branch builds below** |
+| | **properties supported by KD v0.8.0+ below** |
 | **minStorage**<br/>[MinPersistentStorageSpec](#minpersistentstoragespec) | Minimum size required for the persistent shared storage volume for each role member. Optional. If omitted, the role's members will not require persistent storage and may be given a volume of any size (or no volume at all). |
 
 ### Service
