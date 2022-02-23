@@ -55,6 +55,13 @@ The virtual cluster definition and its component types.
 | **value**<br/>string        | Information to be passed securely to application scripts running within the container. This property is write-only, i.e. it is client-specified but then is never visible through the K8s API. See the c doc for more details. |
 | **encryptedValue**<br/>string | An AES-GCM encryption of the information in the "value" string. Purely for use by KubeDirector; neither client nor application needs to explicitly decrypt this value. This property is read-only, i.e. it may not be modified by the client. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. |
 
+### VolumeProjectionSpec
+| Field                       | Description   |
+| --------------------------- | ------------- |
+| **pvcname**<br/>string      | The name of an existing [PersistentVolumeClaim](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#persistentvolumeclaim-v1-core) resource. The PVC's spec must be configured for the Filesystem volume mode, and the PVC must be readable by the user who is submitting this create or edit request. The PVC must include ReadWriteMany or ReadOnlyMany among its access modes if it is to be used by more than one member in this kdcluster. Note that successful mounting of a volume depends on multiple factors (PV and PVC access modes, use of the volume by other K8s resources, behavior of the specific storage backing the PV) and a role member will stay in "create pending" state if it is unable to mount a requested volume. |
+| **mountPath**<br/>string    | The filepath to mount the associated persistent volume within the member pod. Must be a unique path among the VolumeProjectionSpec objects in a list. |
+| **readOnly**<br/>boolean    | Whether to mount the volume as read-only. Optional: defaults to false |
+
 ### RoleSpec
 | Field                                                           | Description   |
 | --------------------------------------------------------------- | ------------- |
@@ -74,8 +81,10 @@ The virtual cluster definition and its component types.
 | | **properties supported by KD v0.7.0+ below** |
 | **podAnnotations**<br/>string dictionary | Additional user-specified annotations that will be attached to any member pod created for this role. |
 | **serviceAnnotations**<br/>string dictionary | Additional user-specified annotations that will be attached to any member service created for this role. |
-| **secretKeys**<br/>[SecretKeySpec](#fileinjectionspec) array | A list of pieces of information to securely pass into each container in this role. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. Optional: defaults to empty list. |
+| **secretKeys**<br/>[SecretKeySpec](#secretkeyspec) array | A list of pieces of information to securely pass into each container in this role. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. Optional: defaults to empty list. |
 | **serviceAccountName**<br/>string | The name of a [ServiceAccount](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#serviceaccount-v1-core) resource within this namespace to mount into each container in this role, for use by K8s-aware applications. The client creating this KubeDirectorCluster must have the necessary privileges to read the identified ServiceAccount. Optional. |
+| | **properties supported only on KD master-branch builds below** |
+| **volumeProjections**<br/>[VolumeProjectionSpec](#volumeprojectionspec) array | Existing Filesystem-mode persistent volumes identified by [PersistentVolumeClaims](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#persistentvolumeclaim-v1-core), to mount into each role member. Optional. If omitted, the role's members will not any such use existing volumes. |
 
 ### ConnectionsSpec
 | Field                           | Description   |
