@@ -128,7 +128,7 @@ Information about the virtual cluster that is available after deployment. Status
 ### MemberStateDetail
 | Field                                                           | Description   |
 | --------------------------------------------------------------- | ------------- |
-| **configErrorDetail**<br/>string                                | A string that is populated if and only if the member is in "config error" state, and then also persisted after restarting from "config error" state until config is attempted again. Describes the error encountered. |
+| **configErrorDetail**<br/>string                                | A string that is populated if and only if the member is in "config error" state, and then also persisted after restarting from "config error" state until config is attempted again. Describes the error encountered, including exit status of the app setup script if relevant. |
 | **lastConfigDataGeneration**<br/>integer                        | Populated when the member has configmeta injected (note that for no-setup-package roles this will not happen). Advertises the KD cluster resource generation number for which configmeta was generated and pushed into the member. Updated each time that configmeta is refreshed for this member. |
 | **lastSetupGeneration**<br/>integer                             | Set equal to lastConfigDataGeneration when the member runs a setup script to process that config data. This can be at initial setup time, at reboot time if setup needs to be re-run, or when processing an add/delete notify. |
 | **configuringContainer**<br/>string                             | While going through initial configuration, this is the Docker container ID corresponding to the "app" container inside the member's pod. |
@@ -137,6 +137,9 @@ Information about the virtual cluster that is available after deployment. Status
 | **pendingNotifyCmds**<br/>[NotifyCmd](#notifycmd) array         | A list of objects describing the add or delete notifies to be sent to a member. In normal operation, elements will stay in this list only momentarily until the notification queue is processed. If elements remain in this list it is a sign that the member cannot successfully receive notifications, and future spec changes to the KD cluster will be blocked. |
 | | **properties supported by KD v0.5.2+ below** |
 | **lastConnectionVersion**<br/>integer                           | Updated when the member has been successfully notified about any change to the cluster connections. |
+| | **properties supported only on KD master-branch builds below** |
+| **startScriptStdoutMessage**<br/>string                         | Populated if the app setup script exits with an error; contains the last few lines of stdout from the setup script up to a character limit set by the KubeDirectorApp definition. (The entire stdout output can be seen in the file "/opt/guestconfig/configure.stdout" within the container.) |
+| **startScriptStderrMessage**<br/>string                         | Populated if the app setup script exits with an error; contains the last few lines of stderr from the setup script up to a character limit set by the KubeDirectorApp definition. (The entire stderr output can be seen in the file "/opt/guestconfig/configure.stderr" within the container.) |
 
 ### MemberStatus
 | Field                                                           | Description   |
