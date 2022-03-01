@@ -52,7 +52,7 @@ The virtual cluster definition and its component types.
 | Field                       | Description   |
 | --------------------------- | ------------- |
 | **name**<br/>string         | An application-specific identifier for the information contained in the "value" property. |
-| **value**<br/>string        | Information to be passed securely to application scripts running within the container. This property is write-only, i.e. it is client-specified but then is never visible through the K8s API. See the c doc for more details. |
+| **value**<br/>string        | Information to be passed securely to application scripts running within the container. This property is write-only, i.e. it is client-specified but then is never visible through the K8s API. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. |
 | **encryptedValue**<br/>string | An AES-GCM encryption of the information in the "value" string. Purely for use by KubeDirector; neither client nor application needs to explicitly decrypt this value. This property is read-only, i.e. it may not be modified by the client. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. |
 
 ### VolumeProjectionSpec
