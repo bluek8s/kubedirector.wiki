@@ -119,6 +119,8 @@ Information about the virtual cluster that is available after deployment. Status
 | **membersWaiting**<br/>boolean                                  | This is true if member containers are waiting for some condition (other than persistent storage setup) before they can start running. Investigate the member status and pod resource status/events for details if this persists. May require admin intervention; e.g. a Docker image pull will resolve itself if the image is indeed available in the repo, but lack of resources might not. |
 | **membersRestarting**<br/>boolean                               | This is true if members are in the process of coming back up and possibly getting their app config/setup refreshed. Specifically these are members in the creating or create-pending state that have previously been successfully brought to a configured state. |
 | **configErrors**<br/>boolean                                    | This is true if any members are in the "config error" state. |
+| | **properties supported only on KD master-branch builds below** |
+| **membersNotScheduled**<br/>boolean                             | This is true if any member is waiting for resources (and therefore has the schedulingErrorMessage attribute set in its [MemberStateDetail](#memberstatedetail)). Note that the membersWaiting flag will be true in a superset of the conditions where this membersNotScheduled flag will be true. |
 
 ### NotifyCmd
 | Field                                                           | Description   |
@@ -140,6 +142,7 @@ Information about the virtual cluster that is available after deployment. Status
 | | **properties supported only on KD master-branch builds below** |
 | **startScriptStdoutMessage**<br/>string                         | Populated if the app setup script exits with an error; contains the last few lines of stdout from the setup script up to a character limit set by the KubeDirectorApp definition. (The entire stdout output can be seen in the file "/opt/guestconfig/configure.stdout" within the container.) |
 | **startScriptStderrMessage**<br/>string                         | Populated if the app setup script exits with an error; contains the last few lines of stderr from the setup script up to a character limit set by the KubeDirectorApp definition. (The entire stderr output can be seen in the file "/opt/guestconfig/configure.stderr" within the container.) |
+| **schedulingErrorMessage**<br/>string                           | If the member pod cannot currently be scheduled, the relevant "reason" from the pod status will be reflected here. |
 
 ### MemberStatus
 | Field                                                           | Description   |
