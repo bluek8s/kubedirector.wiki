@@ -83,7 +83,7 @@ The virtual cluster definition and its component types.
 | **serviceAnnotations**<br/>string dictionary | Additional user-specified annotations that will be attached to any member service created for this role. |
 | **secretKeys**<br/>[SecretKeySpec](#secretkeyspec) array | A list of pieces of information to securely pass into each container in this role. See the [secret-keys.md](https://github.com/bluek8s/kubedirector/blob/master/doc/secret-keys.md) doc for more details. Optional: defaults to empty list. |
 | **serviceAccountName**<br/>string | The name of a [ServiceAccount](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#serviceaccount-v1-core) resource within this namespace to mount into each container in this role, for use by K8s-aware applications. The client creating this KubeDirectorCluster must have the necessary privileges to read the identified ServiceAccount. Optional. |
-| | **properties supported only on KD master-branch builds below** |
+| | **properties supported by KD v0.9.0+ below** |
 | **volumeProjections**<br/>[VolumeProjectionSpec](#volumeprojectionspec) array | Existing Filesystem-mode persistent volumes identified by [PersistentVolumeClaims](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#persistentvolumeclaim-v1-core), to mount into each role member. Optional. If omitted, the role's members will not any such use existing volumes. |
 
 ### ConnectionsSpec
@@ -119,7 +119,7 @@ Information about the virtual cluster that is available after deployment. Status
 | **membersWaiting**<br/>boolean                                  | This is true if member containers are waiting for some condition (other than persistent storage setup) before they can start running. Investigate the member status and pod resource status/events for details if this persists. May require admin intervention; e.g. a Docker image pull will resolve itself if the image is indeed available in the repo, but lack of resources might not. |
 | **membersRestarting**<br/>boolean                               | This is true if members are in the process of coming back up and possibly getting their app config/setup refreshed. Specifically these are members in the creating or create-pending state that have previously been successfully brought to a configured state. |
 | **configErrors**<br/>boolean                                    | This is true if any members are in the "config error" state. |
-| | **properties supported only on KD master-branch builds below** |
+| | **properties supported by KD v0.9.0+ below** |
 | **membersNotScheduled**<br/>boolean                             | This is true if any member is waiting for resources (and therefore has the schedulingErrorMessage attribute set in its [MemberStateDetail](#memberstatedetail)). Note that the membersWaiting flag will be true in a superset of the conditions where this membersNotScheduled flag will be true. |
 
 ### NotifyCmd
@@ -139,7 +139,7 @@ Information about the virtual cluster that is available after deployment. Status
 | **pendingNotifyCmds**<br/>[NotifyCmd](#notifycmd) array         | A list of objects describing the add or delete notifies to be sent to a member. In normal operation, elements will stay in this list only momentarily until the notification queue is processed. If elements remain in this list it is a sign that the member cannot successfully receive notifications, and future spec changes to the KD cluster will be blocked. |
 | | **properties supported by KD v0.5.2+ below** |
 | **lastConnectionVersion**<br/>integer                           | Updated when the member has been successfully notified about any change to the cluster connections. |
-| | **properties supported only on KD master-branch builds below** |
+| | **properties supported by KD v0.9.0+ below** |
 | **startScriptStdoutMessage**<br/>string                         | Populated if the app setup script exits with an error; contains the last few lines of stdout from the setup script up to a character limit set by the KubeDirectorApp definition. (The entire stdout output can be seen in the file "/opt/guestconfig/configure.stdout" within the container.) |
 | **startScriptStderrMessage**<br/>string                         | Populated if the app setup script exits with an error; contains the last few lines of stderr from the setup script up to a character limit set by the KubeDirectorApp definition. (The entire stderr output can be seen in the file "/opt/guestconfig/configure.stderr" within the container.) |
 | **schedulingErrorMessage**<br/>string                           | If the member pod cannot currently be scheduled, the relevant "reason" from the pod status will be reflected here. |
