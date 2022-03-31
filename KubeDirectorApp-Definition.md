@@ -63,7 +63,7 @@ These types define the services that the app can provide, and how those services
 | **containerSpec**<br/>[ContainerSpec](#containerspec) | Miscellaneous properties to set for role member containers. Optional. |
 | | **properties supported by KD v0.8.0+ below** |
 | **minStorage**<br/>[MinPersistentStorageSpec](#minpersistentstoragespec) | Minimum size required for the persistent shared storage volume for each role member. Optional. If omitted, the role's members will not require persistent storage and may be given a volume of any size (or no volume at all). |
-| | **properties supported only on KD master-branch builds below** |
+| | **properties supported by KD v0.9.0+ below** |
 | **maxLogSizeDump**<br/>integer | The maximum number of characters to be stored in the startScriptStdoutMessage or startScriptStderrMessage fields of a KubeDirectorCluster [MemberStateDetail](https://github.com/bluek8s/kubedirector/wiki/KubeDirectorCluster-Definition#memberstatedetail) for a member of this role. Setting this to 0 will disable those fields. Setting this to large values for roles with potentially large numbers of members should be done only for development/debugging purposes and with care, as the overall size of a KubeDirectorCluster resource is finite (this size can differ depending on K8s config but 1 MB is a good rule of thumb). Optional: if unspecified, the app resource's defaultMaxLogSizeDump value will be used. |
 
 ### Service
@@ -117,7 +117,7 @@ Properties marked with &nbsp;&dagger; will not be present in the KubeDirectorApp
 | **defaultEventList**<br/>string array            | Specify which KD cluster lifecycle events will cause the app setup package's script to be invoked. May be "configure", "addnodes", or "delnodes", with the possibility of other event types in future releases. Specifying the minimal set of relevant events can result in better configuration behavior when cluster members are down, since in some cases attempts to notify those members can be skipped. (For an app with multiple roles, it is likely that this event list will need to be customized per-[role](#role) using the eventList property there.) Optional: can be left unspecified to request all event notifications. |
 | | **properties supported by KD v0.5.2+ below** |
 | **logoURL**<br/>string                           | URL of an image that can be used to represent this app in a listing or catalog. (Note that if the protocol is "file", it is up to the consumer/client to determine the relevant filesystem, so that protocol is only useful in tightly-integrated systems.) Optional. Pattern: `^(file\|https\|http?)://.+\.(jpeg\|png)$` |
-| | **properties supported only on KD master-branch builds below** |
+| | **properties supported by KD v0.9.0+ below** |
 | **defaultMaxLogSizeDump**&nbsp;&dagger;<br/>integer | The default maximum number of characters to be stored in the startScriptStdoutMessage or startScriptStderrMessage fields of a KubeDirectorCluster [MemberStateDetail](https://github.com/bluek8s/kubedirector/wiki/KubeDirectorCluster-Definition#memberstatedetail). Optional: defaults to 256. |
 
 ### KubeDirectorApp
