@@ -85,13 +85,15 @@ For more details, see the [[complete spec for KubeDirectorApp|KubeDirectorApp-De
 
 A container image for a role contains the application software already installed and ready to start after some final runtime configuration. Images can be shared among roles, but if the roles provide widely divergent services then it is better to use unique per-role images to minimize image size.
 
-Inside a KubeDirectorApp [https://github.com/bluek8s/kubedirector/wiki/KubeDirectorApp-Definition#role](role spec), the imageRepoTag property can be used to specify the image for that role. The top-level defaultImageRepoTag property of the KubeDirectorApp spec can also be used to specify an image for any role that does not include its own imageRepoTag.
+Inside a KubeDirectorApp [[role spec|KubeDirectorApp-Definition#role]], the imageRepoTag property can be used to specify the image for that role. The top-level defaultImageRepoTag property of the KubeDirectorApp spec can also be used to specify an image for any role that does not include its own imageRepoTag.
 
 Note that each container in the cluster will be an independent network entity, likely running multiple services on their usual ports. Preparing the image will be very similar to installing the application on a bare-metal host.
 
 The images must be hosted on a container image repository, such as Docker Hub or quay.io, that will be accessible to the k8s nodes.
 
-Images must have the following utilities installed and available in the standard executables path for the container user: bash, python2, curl, and tar.
+Images must have `bash` installed and available in the standard executables path for the container user. If the app will use a setup package (as per below), the image must also have `python` (2 or 3), `curl`, and `tar` available.
+
+Finally, if you want to enable detailed storage-initialization progress reporting in the "storageInitProgress" field of a kdcluster's [[MemberStateDetail|KubeDirectorCluster-Definition#memberstatedetail]], the app image must provide the `rsync` utility. This specifically must be a version of rsync that supports these command-line arguments: `--log-file=filename --info=progress2 --relative -ax --no-inc-recursive`
 
 ## Setup Package
 
