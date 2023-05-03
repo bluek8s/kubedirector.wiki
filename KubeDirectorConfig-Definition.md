@@ -21,6 +21,9 @@ KubeDirectorConfig is a representation of an administrative configuration set fo
 | **serviceAnnotations**<br/>string dictionary | Additional annotations that will be attached to any member service created for any KubeDirectorCluster. |
 | **backupClusterStatus**<br/>boolean   | Whether to enable backup and restore of KubeDirectorClusters by turning on "status backup". See the [backup-and-restore.md](https://github.com/bluek8s/kubedirector/blob/master/doc/backup-and-restore.md) doc for more details. Optional: defaults to false. |
 | **allowRestoreWithoutConnections**<br/>boolean   | Whether, in a restore-from-backup situation, to allow automatic resumption of a KubeDirectorCluster's reconciliation even if some of its "connected" resources are missing. See the [backup-and-restore.md](https://github.com/bluek8s/kubedirector/blob/master/doc/backup-and-restore.md) doc for more details. Optional: defaults to false. |
+| | **properties supported only on KD master-branch builds below** |
+| **forceSharedMemorySizeSupport**<br/>boolean   | Whether to allow setting the "sharedMemory" property in a KubeDirectorCluster role spec. This should correspond to the value of the SizeMemoryBackedVolumes feature gate on the K8s cluster. Optional. If this flag is unset, then the default behavior is to allow setting that "sharedMemory" property if and only if running on K8s version 1.22 or later, where SizeMemoryBackedVolumes is true by default. |
+
 
 ### KubeDirectorConfigStatus
 | Field                                         | Description   |
