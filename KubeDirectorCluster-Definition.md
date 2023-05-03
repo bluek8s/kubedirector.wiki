@@ -85,6 +85,8 @@ The virtual cluster definition and its component types.
 | **serviceAccountName**<br/>string | The name of a [ServiceAccount](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#serviceaccount-v1-core) resource within this namespace to mount into each container in this role, for use by K8s-aware applications. The client creating this KubeDirectorCluster must have the necessary privileges to read the identified ServiceAccount. Optional. |
 | | **properties supported by KD v0.9.0+ below** |
 | **volumeProjections**<br/>[VolumeProjectionSpec](#volumeprojectionspec) array | Existing Filesystem-mode persistent volumes identified by [PersistentVolumeClaims](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.20/#persistentvolumeclaim-v1-core), to mount into each role member. Optional. If omitted, the role's members will not any such use existing volumes. |
+| | **properties supported only on KD master-branch builds below** |
+| **sharedMemory**<br/>string | Size of the memory backing /dev/shm in each member of this role. Optional: Value can be expressed in the same "quantity" format as CPU or memory resources. Examples: `256M`, `10Gi`. If omitted, the /dev/shm backing defaults to 64M. Normally a value can only be set for this attribute when running on K8s version 1.22 or later; however, the "forceSharedMemorySizeSupport" flag in the KubeDirectorConfig can be used to change that behavior. |
 
 ### ConnectionsSpec
 | Field                           | Description   |
